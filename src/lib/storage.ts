@@ -114,6 +114,8 @@ export interface Kegiatan {
   waktu: string;
   lokasi: string;
   kategori: "Gotong Royong" | "Posyandu" | "Rapat" | "Pelatihan" | "Perayaan" | "Olahraga";
+  banner?: string;
+  highlight?: boolean;
 }
 
 const KEY = "kmp_data_v1";
