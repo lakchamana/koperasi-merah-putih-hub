@@ -85,6 +85,37 @@ export interface UMKM {
   produk: { nama: string; harga: number; deskripsi: string }[];
 }
 
+export interface Berita {
+  id: string;
+  judul: string;
+  ringkasan: string;
+  isi: string;
+  kategori: "Pengumuman" | "Berita" | "Sosial" | "Pembangunan";
+  tanggal: string;
+  penulis: string;
+  gambar?: string;
+}
+
+export interface Program {
+  id: string;
+  nama: string;
+  deskripsi: string;
+  status: "Berjalan" | "Akan Datang" | "Selesai";
+  periode: string;
+  penanggungJawab: string;
+  icon: string;
+}
+
+export interface Kegiatan {
+  id: string;
+  judul: string;
+  deskripsi: string;
+  tanggal: string;
+  waktu: string;
+  lokasi: string;
+  kategori: "Gotong Royong" | "Posyandu" | "Rapat" | "Pelatihan" | "Perayaan" | "Olahraga";
+}
+
 const KEY = "kmp_data_v1";
 
 interface DB {
@@ -95,6 +126,9 @@ interface DB {
   simpanan: Simpanan[];
   pinjaman: Pinjaman[];
   umkm: UMKM[];
+  berita: Berita[];
+  program: Program[];
+  kegiatan: Kegiatan[];
   config: { bungaSimpanan: number; dendaPersen: number };
 }
 
