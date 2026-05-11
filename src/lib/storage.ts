@@ -203,6 +203,12 @@ export function loadDB(): DB {
     if (!parsed.berita) merged.berita = s.berita;
     if (!parsed.program) merged.program = s.program;
     if (!parsed.kegiatan) merged.kegiatan = s.kegiatan;
+    // ensure seed users from latest schema are present (e.g. admincimuning)
+    if (parsed.users) {
+      const existing = new Set(parsed.users.map((u) => u.username));
+      const missing = s.users.filter((u) => !existing.has(u.username));
+      if (missing.length) merged.users = [...parsed.users, ...missing];
+    }
     return merged;
   } catch {
     return seed();
