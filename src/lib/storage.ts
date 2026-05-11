@@ -134,6 +134,7 @@ interface DB {
 
 const seed = (): DB => ({
   users: [
+    { username: "admincimuning", password: "cimuningjaya123", role: "admin", name: "Admin Cimuning" },
     { username: "admin", password: "admin", role: "admin", name: "Administrator" },
     { username: "kasir", password: "kasir", role: "kasir", name: "Budi Kasir" },
     { username: "anggota", password: "anggota", role: "anggota", name: "Siti Anggota", anggotaId: "KMP-2025-0001" },
@@ -202,6 +203,12 @@ export function loadDB(): DB {
     if (!parsed.berita) merged.berita = s.berita;
     if (!parsed.program) merged.program = s.program;
     if (!parsed.kegiatan) merged.kegiatan = s.kegiatan;
+    // ensure seed users from latest schema are present (e.g. admincimuning)
+    if (parsed.users) {
+      const existing = new Set(parsed.users.map((u) => u.username));
+      const missing = s.users.filter((u) => !existing.has(u.username));
+      if (missing.length) merged.users = [...parsed.users, ...missing];
+    }
     return merged;
   } catch {
     return seed();
