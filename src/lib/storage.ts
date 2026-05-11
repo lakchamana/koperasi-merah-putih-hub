@@ -196,7 +196,13 @@ export function loadDB(): DB {
     return s;
   }
   try {
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw) as Partial<DB>;
+    const s = seed();
+    const merged: DB = { ...s, ...parsed } as DB;
+    if (!parsed.berita) merged.berita = s.berita;
+    if (!parsed.program) merged.program = s.program;
+    if (!parsed.kegiatan) merged.kegiatan = s.kegiatan;
+    return merged;
   } catch {
     return seed();
   }
