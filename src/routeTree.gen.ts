@@ -26,6 +26,8 @@ import { Route as AppPosIndexRouteImport } from './routes/_app.pos.index'
 import { Route as AppUmkmDaftarRouteImport } from './routes/_app.umkm.daftar'
 import { Route as AppPosProdukRouteImport } from './routes/_app.pos.produk'
 import { Route as AppPosLaporanRouteImport } from './routes/_app.pos.laporan'
+import { Route as AppAdminKegiatanRouteImport } from './routes/_app.admin.kegiatan'
+import { Route as AppAdminBeritaRouteImport } from './routes/_app.admin.berita'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -111,6 +113,16 @@ const AppPosLaporanRoute = AppPosLaporanRouteImport.update({
   path: '/laporan',
   getParentRoute: () => AppPosRoute,
 } as any)
+const AppAdminKegiatanRoute = AppAdminKegiatanRouteImport.update({
+  id: '/admin/kegiatan',
+  path: '/admin/kegiatan',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminBeritaRoute = AppAdminBeritaRouteImport.update({
+  id: '/admin/berita',
+  path: '/admin/berita',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -124,6 +136,8 @@ export interface FileRoutesByFullPath {
   '/simpan-pinjam': typeof AppSimpanPinjamRoute
   '/simpanan': typeof AppSimpananRoute
   '/umkm': typeof AppUmkmRouteWithChildren
+  '/admin/berita': typeof AppAdminBeritaRoute
+  '/admin/kegiatan': typeof AppAdminKegiatanRoute
   '/pos/laporan': typeof AppPosLaporanRoute
   '/pos/produk': typeof AppPosProdukRoute
   '/umkm/daftar': typeof AppUmkmDaftarRoute
@@ -140,6 +154,8 @@ export interface FileRoutesByTo {
   '/pinjaman': typeof AppPinjamanRoute
   '/simpan-pinjam': typeof AppSimpanPinjamRoute
   '/simpanan': typeof AppSimpananRoute
+  '/admin/berita': typeof AppAdminBeritaRoute
+  '/admin/kegiatan': typeof AppAdminKegiatanRoute
   '/pos/laporan': typeof AppPosLaporanRoute
   '/pos/produk': typeof AppPosProdukRoute
   '/umkm/daftar': typeof AppUmkmDaftarRoute
@@ -160,6 +176,8 @@ export interface FileRoutesById {
   '/_app/simpan-pinjam': typeof AppSimpanPinjamRoute
   '/_app/simpanan': typeof AppSimpananRoute
   '/_app/umkm': typeof AppUmkmRouteWithChildren
+  '/_app/admin/berita': typeof AppAdminBeritaRoute
+  '/_app/admin/kegiatan': typeof AppAdminKegiatanRoute
   '/_app/pos/laporan': typeof AppPosLaporanRoute
   '/_app/pos/produk': typeof AppPosProdukRoute
   '/_app/umkm/daftar': typeof AppUmkmDaftarRoute
@@ -180,6 +198,8 @@ export interface FileRouteTypes {
     | '/simpan-pinjam'
     | '/simpanan'
     | '/umkm'
+    | '/admin/berita'
+    | '/admin/kegiatan'
     | '/pos/laporan'
     | '/pos/produk'
     | '/umkm/daftar'
@@ -196,6 +216,8 @@ export interface FileRouteTypes {
     | '/pinjaman'
     | '/simpan-pinjam'
     | '/simpanan'
+    | '/admin/berita'
+    | '/admin/kegiatan'
     | '/pos/laporan'
     | '/pos/produk'
     | '/umkm/daftar'
@@ -215,6 +237,8 @@ export interface FileRouteTypes {
     | '/_app/simpan-pinjam'
     | '/_app/simpanan'
     | '/_app/umkm'
+    | '/_app/admin/berita'
+    | '/_app/admin/kegiatan'
     | '/_app/pos/laporan'
     | '/_app/pos/produk'
     | '/_app/umkm/daftar'
@@ -349,6 +373,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPosLaporanRouteImport
       parentRoute: typeof AppPosRoute
     }
+    '/_app/admin/kegiatan': {
+      id: '/_app/admin/kegiatan'
+      path: '/admin/kegiatan'
+      fullPath: '/admin/kegiatan'
+      preLoaderRoute: typeof AppAdminKegiatanRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/berita': {
+      id: '/_app/admin/berita'
+      path: '/admin/berita'
+      fullPath: '/admin/berita'
+      preLoaderRoute: typeof AppAdminBeritaRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -390,6 +428,8 @@ interface AppRouteChildren {
   AppSimpanPinjamRoute: typeof AppSimpanPinjamRoute
   AppSimpananRoute: typeof AppSimpananRoute
   AppUmkmRoute: typeof AppUmkmRouteWithChildren
+  AppAdminBeritaRoute: typeof AppAdminBeritaRoute
+  AppAdminKegiatanRoute: typeof AppAdminKegiatanRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -402,6 +442,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppSimpanPinjamRoute: AppSimpanPinjamRoute,
   AppSimpananRoute: AppSimpananRoute,
   AppUmkmRoute: AppUmkmRouteWithChildren,
+  AppAdminBeritaRoute: AppAdminBeritaRoute,
+  AppAdminKegiatanRoute: AppAdminKegiatanRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

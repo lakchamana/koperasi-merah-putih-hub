@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { loadDB, type Role } from "./storage";
+import { loadDB, saveDB, type Role } from "./storage";
 
 interface SessionUser {
   username: string;
@@ -11,10 +11,18 @@ interface SessionUser {
 interface AuthCtx {
   user: SessionUser | null;
   login: (u: string, p: string, role: Role) => string | null;
+  register: (data: { username: string; password: string; name: string; role: Role }) => string | null;
+  resetPassword: (username: string, newPassword: string) => string | null;
   logout: () => void;
 }
 
-const Ctx = createContext<AuthCtx>({ user: null, login: () => "no", logout: () => {} });
+const Ctx = createContext<AuthCtx>({
+  user: null,
+  login: () => "no",
+  register: () => "no",
+  resetPassword: () => "no",
+  logout: () => {},
+});
 const SKEY = "kmp_session_v1";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -39,12 +47,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return null;
   };
 
+  const register = ({ username, password, name, role }: { username: string; password: string; name: string; role: Role }) => {
+    const u = username.trim().toLowerCase();
+    if (u.length < 4) return "Username minimal 4 karakter";
+    if (password.length < 6) return "Password minimal 6 karakter";
+    if (!name.trim()) return "Nama lengkap wajib diisi";
+    const db = loadDB();
+    if (db.users.find((x) => x.username === u)) return "Username sudah terdaftar";
+    db.users.push({ username: u, password, name: name.trim(), role });
+    saveDB(db);
+    return null;
+  };
+
+  const resetPassword = (username: string, newPassword: string) => {
+    const u = username.trim().toLowerCase();
+    if (newPassword.length < 6) return "Password baru minimal 6 karakter";
+    const db = loadDB();
+    const idx = db.users.findIndex((x) => x.username === u);
+    if (idx === -1) return "Username tidak ditemukan";
+    db.users[idx].password = newPassword;
+    saveDB(db);
+    return null;
+  };
+
   const logout = () => {
     localStorage.removeItem(SKEY);
     setUser(null);
   };
 
-  return <Ctx.Provider value={{ user, login, logout }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ user, login, register, resetPassword, logout }}>{children}</Ctx.Provider>
+  );
 }
 
 export const useAuth = () => useContext(Ctx);

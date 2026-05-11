@@ -114,6 +114,8 @@ export interface Kegiatan {
   waktu: string;
   lokasi: string;
   kategori: "Gotong Royong" | "Posyandu" | "Rapat" | "Pelatihan" | "Perayaan" | "Olahraga";
+  banner?: string;
+  highlight?: boolean;
 }
 
 const KEY = "kmp_data_v1";
@@ -183,7 +185,7 @@ const seed = (): DB => ({
     { id: "K003", judul: "Rapat Musyawarah Desa", deskripsi: "Pembahasan rencana penggunaan Dana Desa semester II tahun 2026.", tanggal: "2026-05-20", waktu: "19.30 - 22.00", lokasi: "Aula Kantor Desa", kategori: "Rapat" },
     { id: "K004", judul: "Pelatihan Digital Marketing UMKM", deskripsi: "Pelatihan pemasaran online bagi pelaku UMKM Desa Cimuning bersama mentor profesional.", tanggal: "2026-05-25", waktu: "09.00 - 15.00", lokasi: "Aula Koperasi", kategori: "Pelatihan" },
     { id: "K005", judul: "Senam Sehat Bersama", deskripsi: "Senam pagi rutin untuk warga Cimuning, gratis dan terbuka untuk umum.", tanggal: "2026-05-12", waktu: "06.00 - 07.30", lokasi: "Lapangan Desa", kategori: "Olahraga" },
-    { id: "K006", judul: "Peringatan HUT Desa Cimuning", deskripsi: "Lomba, pentas seni, dan bazar UMKM dalam rangka HUT Desa Cimuning.", tanggal: "2026-06-10", waktu: "08.00 - 22.00", lokasi: "Lapangan Desa", kategori: "Perayaan" },
+    { id: "K006", judul: "Peringatan HUT Desa Cimuning", deskripsi: "Lomba, pentas seni, dan bazar UMKM dalam rangka HUT Desa Cimuning.", tanggal: "2026-06-10", waktu: "08.00 - 22.00", lokasi: "Lapangan Desa", kategori: "Perayaan", highlight: true },
   ],
   config: { bungaSimpanan: 4, dendaPersen: 1 },
 });

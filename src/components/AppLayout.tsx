@@ -1,7 +1,7 @@
 import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
-import logos from "@/assets/logos.png";
+import logo from "@/assets/logo-cimuning.png";
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -19,10 +19,14 @@ import {
   Moon,
   Sun,
   Bell,
+  Newspaper,
+  CalendarDays,
 } from "lucide-react";
 
 const nav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["admin", "kasir", "anggota"] },
+  { to: "/admin/berita", label: "Kelola Berita", icon: Newspaper, roles: ["admin"] },
+  { to: "/admin/kegiatan", label: "Kelola Kegiatan", icon: CalendarDays, roles: ["admin"] },
   { to: "/pos", label: "POS Kasir", icon: ShoppingCart, roles: ["admin", "kasir"] },
   { to: "/pos/produk", label: "Produk", icon: Package, roles: ["admin", "kasir"] },
   { to: "/pos/laporan", label: "Laporan POS", icon: FileBarChart, roles: ["admin"] },
@@ -70,7 +74,7 @@ export function AppLayout() {
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <img src={logos} alt="Logo Kemendikbud, HMTI, Universitas Bani Saleh" className="h-10 hidden sm:block" />
+          <img src={logo} alt="Logo Cimuning" className="h-10 w-10 hidden sm:block" width={40} height={40} />
           <div className="flex-1 min-w-0">
             <h1 className="font-display font-bold text-lg sm:text-xl text-primary leading-tight truncate">
               KOPERASI MERAH PUTIH
