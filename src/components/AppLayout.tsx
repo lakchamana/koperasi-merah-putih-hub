@@ -19,10 +19,14 @@ import {
   Moon,
   Sun,
   Bell,
+  Newspaper,
+  CalendarDays,
 } from "lucide-react";
 
 const nav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["admin", "kasir", "anggota"] },
+  { to: "/admin/berita", label: "Kelola Berita", icon: Newspaper, roles: ["admin"] },
+  { to: "/admin/kegiatan", label: "Kelola Kegiatan", icon: CalendarDays, roles: ["admin"] },
   { to: "/pos", label: "POS Kasir", icon: ShoppingCart, roles: ["admin", "kasir"] },
   { to: "/pos/produk", label: "Produk", icon: Package, roles: ["admin", "kasir"] },
   { to: "/pos/laporan", label: "Laporan POS", icon: FileBarChart, roles: ["admin"] },
