@@ -67,8 +67,10 @@ export function Btn({
   return (
     <button
       {...props}
-      className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${v} ${className}`}
-    />
+      className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${v} ${className}`}
+    >
+      {children}
+    </button>
   );
 }
 
