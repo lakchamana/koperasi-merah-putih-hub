@@ -74,7 +74,7 @@ export function AppLayout() {
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <img src={logos} alt="Logo Kemendikbud, HMTI, Universitas Bani Saleh" className="h-10 hidden sm:block" />
+          <img src={logo} alt="Logo Cimuning" className="h-10 w-10 hidden sm:block" width={40} height={40} />
           <div className="flex-1 min-w-0">
             <h1 className="font-display font-bold text-lg sm:text-xl text-primary leading-tight truncate">
               KOPERASI MERAH PUTIH
