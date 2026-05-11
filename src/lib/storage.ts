@@ -134,6 +134,7 @@ interface DB {
 
 const seed = (): DB => ({
   users: [
+    { username: "admincimuning", password: "cimuningjaya123", role: "admin", name: "Admin Cimuning" },
     { username: "admin", password: "admin", role: "admin", name: "Administrator" },
     { username: "kasir", password: "kasir", role: "kasir", name: "Budi Kasir" },
     { username: "anggota", password: "anggota", role: "anggota", name: "Siti Anggota", anggotaId: "KMP-2025-0001" },
