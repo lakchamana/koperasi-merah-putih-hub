@@ -9,38 +9,241 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppUmkmRouteImport } from './routes/_app.umkm'
+import { Route as AppSimpananRouteImport } from './routes/_app.simpanan'
+import { Route as AppSimpanPinjamRouteImport } from './routes/_app.simpan-pinjam'
+import { Route as AppPosRouteImport } from './routes/_app.pos'
+import { Route as AppPinjamanRouteImport } from './routes/_app.pinjaman'
+import { Route as AppPengaturanRouteImport } from './routes/_app.pengaturan'
+import { Route as AppLaporanRouteImport } from './routes/_app.laporan'
+import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppAnggotaRouteImport } from './routes/_app.anggota'
+import { Route as AppUmkmIndexRouteImport } from './routes/_app.umkm.index'
+import { Route as AppPosIndexRouteImport } from './routes/_app.pos.index'
+import { Route as AppUmkmDaftarRouteImport } from './routes/_app.umkm.daftar'
+import { Route as AppPosProdukRouteImport } from './routes/_app.pos.produk'
+import { Route as AppPosLaporanRouteImport } from './routes/_app.pos.laporan'
 
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppUmkmRoute = AppUmkmRouteImport.update({
+  id: '/umkm',
+  path: '/umkm',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSimpananRoute = AppSimpananRouteImport.update({
+  id: '/simpanan',
+  path: '/simpanan',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSimpanPinjamRoute = AppSimpanPinjamRouteImport.update({
+  id: '/simpan-pinjam',
+  path: '/simpan-pinjam',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosRoute = AppPosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPinjamanRoute = AppPinjamanRouteImport.update({
+  id: '/pinjaman',
+  path: '/pinjaman',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPengaturanRoute = AppPengaturanRouteImport.update({
+  id: '/pengaturan',
+  path: '/pengaturan',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLaporanRoute = AppLaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAnggotaRoute = AppAnggotaRouteImport.update({
+  id: '/anggota',
+  path: '/anggota',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUmkmIndexRoute = AppUmkmIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppUmkmRoute,
+} as any)
+const AppPosIndexRoute = AppPosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppPosRoute,
+} as any)
+const AppUmkmDaftarRoute = AppUmkmDaftarRouteImport.update({
+  id: '/daftar',
+  path: '/daftar',
+  getParentRoute: () => AppUmkmRoute,
+} as any)
+const AppPosProdukRoute = AppPosProdukRouteImport.update({
+  id: '/produk',
+  path: '/produk',
+  getParentRoute: () => AppPosRoute,
+} as any)
+const AppPosLaporanRoute = AppPosLaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
+  getParentRoute: () => AppPosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/anggota': typeof AppAnggotaRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/laporan': typeof AppLaporanRoute
+  '/pengaturan': typeof AppPengaturanRoute
+  '/pinjaman': typeof AppPinjamanRoute
+  '/pos': typeof AppPosRouteWithChildren
+  '/simpan-pinjam': typeof AppSimpanPinjamRoute
+  '/simpanan': typeof AppSimpananRoute
+  '/umkm': typeof AppUmkmRouteWithChildren
+  '/pos/laporan': typeof AppPosLaporanRoute
+  '/pos/produk': typeof AppPosProdukRoute
+  '/umkm/daftar': typeof AppUmkmDaftarRoute
+  '/pos/': typeof AppPosIndexRoute
+  '/umkm/': typeof AppUmkmIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/anggota': typeof AppAnggotaRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/laporan': typeof AppLaporanRoute
+  '/pengaturan': typeof AppPengaturanRoute
+  '/pinjaman': typeof AppPinjamanRoute
+  '/simpan-pinjam': typeof AppSimpanPinjamRoute
+  '/simpanan': typeof AppSimpananRoute
+  '/pos/laporan': typeof AppPosLaporanRoute
+  '/pos/produk': typeof AppPosProdukRoute
+  '/umkm/daftar': typeof AppUmkmDaftarRoute
+  '/pos': typeof AppPosIndexRoute
+  '/umkm': typeof AppUmkmIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/anggota': typeof AppAnggotaRoute
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/laporan': typeof AppLaporanRoute
+  '/_app/pengaturan': typeof AppPengaturanRoute
+  '/_app/pinjaman': typeof AppPinjamanRoute
+  '/_app/pos': typeof AppPosRouteWithChildren
+  '/_app/simpan-pinjam': typeof AppSimpanPinjamRoute
+  '/_app/simpanan': typeof AppSimpananRoute
+  '/_app/umkm': typeof AppUmkmRouteWithChildren
+  '/_app/pos/laporan': typeof AppPosLaporanRoute
+  '/_app/pos/produk': typeof AppPosProdukRoute
+  '/_app/umkm/daftar': typeof AppUmkmDaftarRoute
+  '/_app/pos/': typeof AppPosIndexRoute
+  '/_app/umkm/': typeof AppUmkmIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/anggota'
+    | '/dashboard'
+    | '/laporan'
+    | '/pengaturan'
+    | '/pinjaman'
+    | '/pos'
+    | '/simpan-pinjam'
+    | '/simpanan'
+    | '/umkm'
+    | '/pos/laporan'
+    | '/pos/produk'
+    | '/umkm/daftar'
+    | '/pos/'
+    | '/umkm/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/anggota'
+    | '/dashboard'
+    | '/laporan'
+    | '/pengaturan'
+    | '/pinjaman'
+    | '/simpan-pinjam'
+    | '/simpanan'
+    | '/pos/laporan'
+    | '/pos/produk'
+    | '/umkm/daftar'
+    | '/pos'
+    | '/umkm'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/login'
+    | '/_app/anggota'
+    | '/_app/dashboard'
+    | '/_app/laporan'
+    | '/_app/pengaturan'
+    | '/_app/pinjaman'
+    | '/_app/pos'
+    | '/_app/simpan-pinjam'
+    | '/_app/simpanan'
+    | '/_app/umkm'
+    | '/_app/pos/laporan'
+    | '/_app/pos/produk'
+    | '/_app/umkm/daftar'
+    | '/_app/pos/'
+    | '/_app/umkm/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +251,165 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/umkm': {
+      id: '/_app/umkm'
+      path: '/umkm'
+      fullPath: '/umkm'
+      preLoaderRoute: typeof AppUmkmRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/simpanan': {
+      id: '/_app/simpanan'
+      path: '/simpanan'
+      fullPath: '/simpanan'
+      preLoaderRoute: typeof AppSimpananRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/simpan-pinjam': {
+      id: '/_app/simpan-pinjam'
+      path: '/simpan-pinjam'
+      fullPath: '/simpan-pinjam'
+      preLoaderRoute: typeof AppSimpanPinjamRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pos': {
+      id: '/_app/pos'
+      path: '/pos'
+      fullPath: '/pos'
+      preLoaderRoute: typeof AppPosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pinjaman': {
+      id: '/_app/pinjaman'
+      path: '/pinjaman'
+      fullPath: '/pinjaman'
+      preLoaderRoute: typeof AppPinjamanRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pengaturan': {
+      id: '/_app/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/pengaturan'
+      preLoaderRoute: typeof AppPengaturanRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/laporan': {
+      id: '/_app/laporan'
+      path: '/laporan'
+      fullPath: '/laporan'
+      preLoaderRoute: typeof AppLaporanRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/anggota': {
+      id: '/_app/anggota'
+      path: '/anggota'
+      fullPath: '/anggota'
+      preLoaderRoute: typeof AppAnggotaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/umkm/': {
+      id: '/_app/umkm/'
+      path: '/'
+      fullPath: '/umkm/'
+      preLoaderRoute: typeof AppUmkmIndexRouteImport
+      parentRoute: typeof AppUmkmRoute
+    }
+    '/_app/pos/': {
+      id: '/_app/pos/'
+      path: '/'
+      fullPath: '/pos/'
+      preLoaderRoute: typeof AppPosIndexRouteImport
+      parentRoute: typeof AppPosRoute
+    }
+    '/_app/umkm/daftar': {
+      id: '/_app/umkm/daftar'
+      path: '/daftar'
+      fullPath: '/umkm/daftar'
+      preLoaderRoute: typeof AppUmkmDaftarRouteImport
+      parentRoute: typeof AppUmkmRoute
+    }
+    '/_app/pos/produk': {
+      id: '/_app/pos/produk'
+      path: '/produk'
+      fullPath: '/pos/produk'
+      preLoaderRoute: typeof AppPosProdukRouteImport
+      parentRoute: typeof AppPosRoute
+    }
+    '/_app/pos/laporan': {
+      id: '/_app/pos/laporan'
+      path: '/laporan'
+      fullPath: '/pos/laporan'
+      preLoaderRoute: typeof AppPosLaporanRouteImport
+      parentRoute: typeof AppPosRoute
+    }
   }
 }
 
+interface AppPosRouteChildren {
+  AppPosLaporanRoute: typeof AppPosLaporanRoute
+  AppPosProdukRoute: typeof AppPosProdukRoute
+  AppPosIndexRoute: typeof AppPosIndexRoute
+}
+
+const AppPosRouteChildren: AppPosRouteChildren = {
+  AppPosLaporanRoute: AppPosLaporanRoute,
+  AppPosProdukRoute: AppPosProdukRoute,
+  AppPosIndexRoute: AppPosIndexRoute,
+}
+
+const AppPosRouteWithChildren =
+  AppPosRoute._addFileChildren(AppPosRouteChildren)
+
+interface AppUmkmRouteChildren {
+  AppUmkmDaftarRoute: typeof AppUmkmDaftarRoute
+  AppUmkmIndexRoute: typeof AppUmkmIndexRoute
+}
+
+const AppUmkmRouteChildren: AppUmkmRouteChildren = {
+  AppUmkmDaftarRoute: AppUmkmDaftarRoute,
+  AppUmkmIndexRoute: AppUmkmIndexRoute,
+}
+
+const AppUmkmRouteWithChildren =
+  AppUmkmRoute._addFileChildren(AppUmkmRouteChildren)
+
+interface AppRouteChildren {
+  AppAnggotaRoute: typeof AppAnggotaRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppLaporanRoute: typeof AppLaporanRoute
+  AppPengaturanRoute: typeof AppPengaturanRoute
+  AppPinjamanRoute: typeof AppPinjamanRoute
+  AppPosRoute: typeof AppPosRouteWithChildren
+  AppSimpanPinjamRoute: typeof AppSimpanPinjamRoute
+  AppSimpananRoute: typeof AppSimpananRoute
+  AppUmkmRoute: typeof AppUmkmRouteWithChildren
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAnggotaRoute: AppAnggotaRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppLaporanRoute: AppLaporanRoute,
+  AppPengaturanRoute: AppPengaturanRoute,
+  AppPinjamanRoute: AppPinjamanRoute,
+  AppPosRoute: AppPosRouteWithChildren,
+  AppSimpanPinjamRoute: AppSimpanPinjamRoute,
+  AppSimpananRoute: AppSimpananRoute,
+  AppUmkmRoute: AppUmkmRouteWithChildren,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
