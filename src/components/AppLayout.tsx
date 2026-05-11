@@ -1,7 +1,7 @@
 import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
-import logos from "@/assets/logos.png";
+import logo from "@/assets/logo-cimuning.png";
 import {
   LayoutDashboard,
   ShoppingCart,
