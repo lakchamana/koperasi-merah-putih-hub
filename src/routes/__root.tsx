@@ -90,8 +90,19 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <Outlet />
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </AuthProvider>
     </QueryClientProvider>
+  );
+}
+
+function PageTransition({ children }: { children: React.ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <div key={pathname} className="page-enter">
+      {children}
+    </div>
   );
 }
