@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { loadDB, updateDB, type Role, type User } from "@/lib/storage";
 import { useAuth } from "@/lib/auth";
 import { Btn, Card, Field, Input, Select, Badge, PageHeader, Empty } from "@/components/ui-kit";
@@ -99,42 +99,54 @@ function AdminPengguna() {
         title="Manajemen Pengguna"
         desc="Kelola akun, peran, dan status seluruh pengguna sistem."
         actions={
-          <Btn onClick={() => setShowAdd(true)}>
-            <UserPlus size={16} /> Tambah Pengguna
+          <Btn onClick={() => setShowAdd(true)} className="w-full sm:w-auto" aria-label="Tambah pengguna baru">
+            <UserPlus size={16} aria-hidden="true" /> Tambah Pengguna
           </Btn>
         }
       />
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-        <StatBox icon={<Users size={18} />} label="Total Akun" value={stats.total} tone="primary" />
-        <StatBox icon={<ShieldCheck size={18} />} label="Aktif" value={stats.aktif} tone="success" />
-        <StatBox icon={<ShieldOff size={18} />} label="Nonaktif" value={stats.nonaktif} tone="warning" />
-        <StatBox icon={<Crown size={18} />} label="Administrator" value={stats.admin} tone="primary" />
+      <div className="grid grid-cols-1 gap-3 mb-6 min-[420px]:grid-cols-2 lg:grid-cols-4">
+        <StatBox icon={<Users size={18} aria-hidden="true" />} label="Total Akun" value={stats.total} tone="primary" />
+        <StatBox icon={<ShieldCheck size={18} aria-hidden="true" />} label="Aktif" value={stats.aktif} tone="success" />
+        <StatBox icon={<ShieldOff size={18} aria-hidden="true" />} label="Nonaktif" value={stats.nonaktif} tone="warning" />
+        <StatBox icon={<Crown size={18} aria-hidden="true" />} label="Administrator" value={stats.admin} tone="primary" />
       </div>
 
       <Card className="mb-4">
-        <div className="grid sm:grid-cols-3 gap-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <div className="relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <Input
-              placeholder="Cari nama / username…"
+              aria-label="Cari pengguna berdasarkan nama atau username"
+              placeholder="Cari nama / username..."
               value={q}
               onChange={(e) => setQ(e.target.value)}
               className="pl-9"
             />
           </div>
-          <Select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value as any)}>
+          <Select
+            value={roleFilter}
+            onChange={(e) => setRoleFilter(e.target.value as any)}
+            aria-label="Filter pengguna berdasarkan role"
+          >
             <option value="semua">Semua Role</option>
             {ROLES.map((r) => (
               <option key={r} value={r}>{r}</option>
             ))}
           </Select>
-          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as any)}>
+          <Select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as any)}
+            aria-label="Filter pengguna berdasarkan status"
+          >
             <option value="semua">Semua Status</option>
             <option value="aktif">Aktif</option>
             <option value="nonaktif">Nonaktif</option>
           </Select>
         </div>
+        <p className="sr-only" aria-live="polite">
+          {filtered.length} pengguna ditampilkan.
+        </p>
       </Card>
 
       {/* Desktop / tablet table */}
@@ -158,7 +170,7 @@ function AdminPengguna() {
                   <tr key={u.username} className="border-t border-border">
                     <td className="p-3">
                       <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-full gradient-primary text-primary-foreground grid place-items-center font-bold">
+                        <div className="h-9 w-9 rounded-full gradient-primary text-primary-foreground grid place-items-center font-bold" aria-hidden="true">
                           {u.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
@@ -193,7 +205,7 @@ function AdminPengguna() {
                       <div className="flex items-center justify-end gap-2">
                         <Btn
                           variant="outline"
-                          className="!px-2 !py-1 !text-xs"
+                          className="!min-h-9 !px-2 !py-1 !text-xs"
                           onClick={() => setResetting(u)}
                           aria-label={`Reset password ${u.name}`}
                         >
@@ -201,7 +213,7 @@ function AdminPengguna() {
                         </Btn>
                         <Btn
                           variant={aktif ? "outline" : "success"}
-                          className="!px-2 !py-1 !text-xs"
+                          className="!min-h-9 !px-2 !py-1 !text-xs"
                           onClick={() => toggleAktif(u.username)}
                           disabled={isMe}
                           aria-label={`${aktif ? "Nonaktifkan" : "Aktifkan"} akun ${u.name}`}
@@ -211,7 +223,7 @@ function AdminPengguna() {
                         </Btn>
                         <Btn
                           variant="danger"
-                          className="!px-2 !py-1 !text-xs"
+                          className="!min-h-9 !px-2 !py-1 !text-xs"
                           onClick={() => hapus(u.username)}
                           disabled={isMe}
                           aria-label={`Hapus akun ${u.name}`}
@@ -237,12 +249,12 @@ function AdminPengguna() {
           return (
             <Card key={u.username} className="!p-4">
               <div className="flex items-start gap-3">
-                <div className="h-11 w-11 shrink-0 rounded-full gradient-primary text-primary-foreground grid place-items-center font-bold">
+                <div className="h-11 w-11 shrink-0 rounded-full gradient-primary text-primary-foreground grid place-items-center font-bold" aria-hidden="true">
                   {u.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <div className="font-semibold truncate">{u.name}</div>
+                    <div className="font-semibold break-words">{u.name}</div>
                     {isMe && <Badge tone="primary">Anda</Badge>}
                     {aktif ? <Badge tone="success">Aktif</Badge> : <Badge tone="danger">Nonaktif</Badge>}
                   </div>
@@ -266,10 +278,10 @@ function AdminPengguna() {
                 </Select>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 mt-3">
+              <div className="grid grid-cols-1 gap-2 mt-3 min-[420px]:grid-cols-3">
                 <Btn
                   variant="outline"
-                  className="!text-xs justify-center"
+                  className="justify-center !text-xs"
                   onClick={() => setResetting(u)}
                   aria-label={`Reset password ${u.name}`}
                 >
@@ -277,17 +289,17 @@ function AdminPengguna() {
                 </Btn>
                 <Btn
                   variant={aktif ? "outline" : "success"}
-                  className="!text-xs justify-center"
+                  className="justify-center !text-xs"
                   onClick={() => toggleAktif(u.username)}
                   disabled={isMe}
                   aria-label={`${aktif ? "Nonaktifkan" : "Aktifkan"} akun ${u.name}`}
                 >
                   {aktif ? <ShieldOff size={14} aria-hidden="true" /> : <ShieldCheck size={14} aria-hidden="true" />}
-                  {aktif ? "Nonaktif" : "Aktifkan"}
+                  {aktif ? "Nonaktifkan" : "Aktifkan"}
                 </Btn>
                 <Btn
                   variant="danger"
-                  className="!text-xs justify-center"
+                  className="justify-center !text-xs"
                   onClick={() => hapus(u.username)}
                   disabled={isMe}
                   aria-label={`Hapus akun ${u.name}`}
@@ -379,9 +391,9 @@ function AddUserModal({ onClose, onSaved }: { onClose: () => void; onSaved: () =
           </Select>
         </Field>
         {err && <p className="text-sm text-destructive">{err}</p>}
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
           <Btn type="button" variant="outline" onClick={onClose}>Batal</Btn>
-          <Btn type="submit"><UserPlus size={16} /> Simpan</Btn>
+          <Btn type="submit"><UserPlus size={16} aria-hidden="true" /> Simpan</Btn>
         </div>
       </form>
     </Modal>
@@ -399,7 +411,7 @@ function ResetModal({
 }) {
   const [pwd, setPwd] = useState("");
   return (
-    <Modal title={`Reset Password — ${user.name}`} onClose={onClose}>
+    <Modal title={`Reset Password - ${user.name}`} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -410,9 +422,9 @@ function ResetModal({
         <Field label="Password Baru">
           <Input type="text" value={pwd} onChange={(e) => setPwd(e.target.value)} placeholder="Minimal 6 karakter" />
         </Field>
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
           <Btn type="button" variant="outline" onClick={onClose}>Batal</Btn>
-          <Btn type="submit"><KeyRound size={16} /> Reset</Btn>
+          <Btn type="submit"><KeyRound size={16} aria-hidden="true" /> Reset</Btn>
         </div>
       </form>
     </Modal>
@@ -420,13 +432,27 @@ function ResetModal({
 }
 
 function Modal({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
+  const titleId = useId();
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-sm p-4 fade-in">
-      <div className="bg-card text-card-foreground rounded-2xl border border-border shadow-elevated w-full max-w-md p-5">
+    <div
+      className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-sm p-4 fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") onClose();
+      }}
+    >
+      <div className="bg-card text-card-foreground rounded-xl border border-border shadow-elevated w-full max-w-md p-5">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-bold font-display">{title}</h3>
-          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-muted" aria-label="Tutup">
-            <X size={18} />
+          <h3 id={titleId} className="text-lg font-bold font-display">{title}</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-10 min-w-10 rounded-md p-2 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="Tutup modal"
+          >
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
         {children}

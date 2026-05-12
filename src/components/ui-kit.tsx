@@ -3,11 +3,11 @@ import { type ReactNode } from "react";
 export function PageHeader({ title, desc, actions }: { title: string; desc?: string; actions?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-      <div>
+      <div className="min-w-0">
         <h2 className="text-2xl sm:text-3xl font-bold font-display">{title}</h2>
         {desc && <p className="text-sm text-muted-foreground mt-1">{desc}</p>}
       </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="flex w-full flex-wrap gap-2 sm:w-auto">{actions}</div>}
     </div>
   );
 }
@@ -67,7 +67,7 @@ export function Btn({
   return (
     <button
       {...props}
-      className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${v} ${className}`}
+      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 touch-manipulation ${v} ${className}`}
     >
       {children}
     </button>

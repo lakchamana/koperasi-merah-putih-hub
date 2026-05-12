@@ -70,13 +70,15 @@ export function AppLayout() {
     <div className="min-h-screen flex flex-col bg-background">
       {/* Top header with logos */}
       <header className="sticky top-0 z-40 glass border-b border-border">
-        <div className="px-4 py-3 flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 px-4 py-3 sm:gap-4">
           <button
             onClick={() => setOpen((o) => !o)}
-            className="lg:hidden p-2 rounded-md hover:bg-muted"
-            aria-label="Menu"
+            className="lg:hidden min-h-10 min-w-10 rounded-md p-2 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={open ? "Tutup menu navigasi" : "Buka menu navigasi"}
+            aria-expanded={open}
+            aria-controls="app-sidebar"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
           <img src={logo} alt="Logo Cimuning" className="h-10 w-10 hidden sm:block" width={40} height={40} />
           <div className="flex-1 min-w-0">
@@ -87,20 +89,22 @@ export function AppLayout() {
               Bersama Membangun Kesejahteraan Anggota
             </p>
           </div>
-          <PortalLink className="hidden md:inline-flex" />
-          <div className="md:hidden">
-            <PortalLink variant="icon" />
-          </div>
+          <PortalLink className="hidden sm:inline-flex" />
+          <PortalLink variant="mobile" className="order-last w-full sm:hidden" />
           <button
             onClick={toggleDark}
-            className="p-2 rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-h-10 min-w-10 rounded-md p-2 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={dark ? "Mode terang" : "Mode gelap"}
             aria-pressed={dark}
           >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
+            {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
-          <button className="p-2 rounded-md hover:bg-muted relative" aria-label="Notifikasi">
-            <Bell size={18} />
+          <button
+            type="button"
+            className="relative min-h-10 min-w-10 rounded-md p-2 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="Buka notifikasi"
+          >
+            <Bell size={18} aria-hidden="true" />
             <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-primary" />
           </button>
           <div className="hidden sm:flex items-center gap-3 pl-3 border-l border-border">
@@ -117,8 +121,17 @@ export function AppLayout() {
 
       <div className="flex-1 flex">
         {/* Sidebar */}
+        {open && (
+          <button
+            type="button"
+            className="fixed inset-0 top-[116px] z-20 bg-black/35 sm:top-[64px] lg:hidden"
+            aria-label="Tutup menu navigasi"
+            onClick={() => setOpen(false)}
+          />
+        )}
         <aside
-          className={`${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 fixed lg:static inset-y-0 top-[64px] lg:top-auto z-30 w-64 bg-sidebar text-sidebar-foreground transition-transform lg:transition-none flex flex-col`}
+          id="app-sidebar"
+          className={`${open ? "translate-x-0" : "-translate-x-full"} fixed inset-y-0 top-[116px] z-30 flex w-64 flex-col bg-sidebar text-sidebar-foreground transition-transform sm:top-[64px] lg:static lg:top-auto lg:translate-x-0 lg:transition-none`}
         >
           <nav className="flex-1 overflow-y-auto p-3 space-y-1">
             {items.map((n) => {
@@ -129,26 +142,31 @@ export function AppLayout() {
                   key={n.to}
                   to={n.to}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  aria-current={active ? "page" : undefined}
+                  className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring ${
                     active
                       ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-soft"
                       : "hover:bg-sidebar-accent text-sidebar-foreground/85"
                   }`}
                 >
-                  <Icon size={18} />
+                  <Icon size={18} aria-hidden="true" />
                   {n.label}
                 </Link>
               );
             })}
           </nav>
+          <div className="border-t border-sidebar-border p-3 lg:hidden">
+            <PortalLink variant="mobile" className="w-full" label="Portal Cimuning" />
+          </div>
           <button
             onClick={() => {
               logout();
               navigate({ to: "/login" });
             }}
-            className="m-3 flex items-center gap-2 px-3 py-2.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90 text-sm font-medium"
+            className="m-3 flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+            aria-label="Keluar dari sistem"
           >
-            <LogOut size={16} /> Logout
+            <LogOut size={16} aria-hidden="true" /> Logout
           </button>
         </aside>
 
