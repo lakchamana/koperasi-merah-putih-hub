@@ -13,7 +13,7 @@ import {
   Filler,
 } from "chart.js";
 import { Card, PageHeader, StatCard, Badge, Btn, Empty } from "@/components/ui-kit";
-import { Users, Wallet, HandCoins, ShoppingCart, Plus, UserPlus, FileBarChart } from "lucide-react";
+import { Users, Wallet, HandCoins, ShoppingCart, Plus, UserPlus, FileBarChart, Globe2 } from "lucide-react";
 import { fmtRp, loadDB } from "@/lib/storage";
 import { useAuth } from "@/lib/auth";
 import { Link } from "@tanstack/react-router";
@@ -65,6 +65,13 @@ function Dashboard() {
       <PageHeader
         title={`Selamat datang, ${user?.name}`}
         desc="Ringkasan aktivitas Koperasi Merah Putih hari ini."
+        actions={
+          <Link to="/">
+            <Btn variant="primary" className="shadow-elevated hover-scale">
+              <Globe2 size={16} /> Buka Portal Cimuning
+            </Btn>
+          </Link>
+        }
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

@@ -22,6 +22,7 @@ import {
   Newspaper,
   CalendarDays,
   ShieldCheck,
+  Globe2,
 } from "lucide-react";
 
 const nav = [
@@ -85,6 +86,13 @@ export function AppLayout() {
               Bersama Membangun Kesejahteraan Anggota
             </p>
           </div>
+          <Link
+            to="/"
+            className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-soft hover:shadow-elevated hover-scale"
+            title="Buka Portal Cimuning"
+          >
+            <Globe2 size={16} /> Portal Cimuning
+          </Link>
           <button onClick={toggleDark} className="p-2 rounded-md hover:bg-muted" aria-label="Mode">
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
