@@ -57,6 +57,12 @@ const fmtJamSekarang = () =>
   new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
 
 const SPLASH_KEY = "kmp_splash_seen_v1";
+const portalTabs = [
+  { id: "semua", label: "Beranda" },
+  { id: "berita", label: "Berita" },
+  { id: "program", label: "Program" },
+  { id: "kegiatan", label: "Kegiatan" },
+] as const;
 
 function PublicHome() {
   const [showSplash, setShowSplash] = useState<boolean>(() => {
@@ -278,15 +284,12 @@ function NewsDashboard() {
           </Link>
 
           <nav className="flex items-center gap-1 text-sm">
-            {[
-              { id: "semua", label: "Beranda" },
-              { id: "berita", label: "Berita" },
-              { id: "program", label: "Program" },
-              { id: "kegiatan", label: "Kegiatan" },
-            ].map((n) => (
+            {portalTabs.map((n) => (
               <button
+                type="button"
                 key={n.id}
                 onClick={() => setTab(n.id as typeof tab)}
+                aria-pressed={tab === n.id}
                 className={`px-3 py-1.5 rounded-md transition hidden sm:inline-flex ${
                   tab === n.id
                     ? "bg-primary/10 text-primary font-semibold"
@@ -309,6 +312,26 @@ function NewsDashboard() {
               <LogIn size={14} /> Masuk
             </Link>
           </nav>
+        </div>
+
+        <div className="border-t border-border bg-card/95 px-3 py-2 sm:hidden">
+          <div className="grid grid-cols-4 gap-1">
+            {portalTabs.map((n) => (
+              <button
+                type="button"
+                key={n.id}
+                onClick={() => setTab(n.id as typeof tab)}
+                aria-pressed={tab === n.id}
+                className={`min-h-10 rounded-md px-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+                  tab === n.id
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-background text-foreground/75 hover:bg-muted"
+                }`}
+              >
+                {n.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Breaking news ticker */}
@@ -487,14 +510,69 @@ function NewsDashboard() {
         </div>
       </div>
 
+      <section className="border-b border-border bg-background">
+        <div className="mx-auto grid max-w-7xl gap-3 px-4 py-5 sm:grid-cols-2 lg:grid-cols-5">
+          <button
+            type="button"
+            onClick={() => setTab("berita")}
+            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            aria-label="Lihat berita terbaru Desa Cimuning"
+          >
+            <Newspaper size={20} className="text-primary" aria-hidden="true" />
+            <div className="mt-3 font-semibold">Baca berita</div>
+            <div className="mt-1 text-xs text-muted-foreground">Kabar dan pengumuman terbaru.</div>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("program")}
+            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            aria-label="Lihat program Desa Cimuning"
+          >
+            <Target size={20} className="text-primary" aria-hidden="true" />
+            <div className="mt-3 font-semibold">Program desa</div>
+            <div className="mt-1 text-xs text-muted-foreground">Info layanan dan pemberdayaan.</div>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("kegiatan")}
+            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            aria-label="Lihat agenda kegiatan Desa Cimuning"
+          >
+            <CalendarDays size={20} className="text-primary" aria-hidden="true" />
+            <div className="mt-3 font-semibold">Agenda warga</div>
+            <div className="mt-1 text-xs text-muted-foreground">Jadwal kegiatan yang akan datang.</div>
+          </button>
+          <Link
+            to="/umkm"
+            className="rounded-lg border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            aria-label="Buka direktori UMKM Cimuning"
+          >
+            <Store size={20} className="text-primary" aria-hidden="true" />
+            <div className="mt-3 font-semibold">UMKM Cimuning</div>
+            <div className="mt-1 text-xs text-muted-foreground">Temukan usaha warga sekitar.</div>
+          </Link>
+          <Link
+            to="/login"
+            className="rounded-lg border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            aria-label="Masuk sebagai pengurus atau anggota"
+          >
+            <LogIn size={20} className="text-primary" aria-hidden="true" />
+            <div className="mt-3 font-semibold">Masuk akun</div>
+            <div className="mt-1 text-xs text-muted-foreground">Untuk pengurus, kasir, dan anggota.</div>
+          </Link>
+        </div>
+      </section>
+
       {/* Filter bar */}
-      <div className="sticky top-16 z-20 bg-background/95 backdrop-blur border-b border-border">
+      <div className="sticky top-[142px] z-20 bg-background/95 backdrop-blur border-b border-border sm:top-[96px]">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-1.5 overflow-x-auto">
             {kategoriList.map((k) => (
               <button
+                type="button"
                 key={k}
                 onClick={() => setKategori(k)}
+                aria-pressed={kategori === k}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${
                   kategori === k
                     ? "bg-primary text-primary-foreground border-primary"
@@ -506,11 +584,12 @@ function NewsDashboard() {
             ))}
           </div>
           <div className="relative w-full sm:w-80">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Cari berita, program, kegiatan…"
+              aria-label="Cari berita, program, atau kegiatan"
               className="w-full rounded-md border border-border bg-card pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
           </div>

@@ -3,13 +3,30 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { loadDB, updateDB, type Role, type User } from "@/lib/storage";
 import { useAuth } from "@/lib/auth";
 import { Btn, Card, Field, Input, Select, Badge, PageHeader, Empty } from "@/components/ui-kit";
-import { ShieldCheck, ShieldOff, Trash2, KeyRound, UserPlus, Users, Search, X, Crown } from "lucide-react";
+import { HandCoins, KeyRound, Search, ShieldCheck, ShieldOff, ShoppingCart, Trash2, UserPlus, Users, X, Crown } from "lucide-react";
 
 export const Route = createFileRoute("/_app/admin/pengguna")({
   component: AdminPengguna,
 });
 
 const ROLES: Role[] = ["admin", "kasir", "anggota"];
+const ROLE_INFO: Record<Role, { label: string; desc: string; icon: React.ComponentType<{ size?: number; className?: string }> }> = {
+  admin: {
+    label: "Admin",
+    desc: "Akses penuh untuk data koperasi, portal warga, laporan, dan manajemen pengguna.",
+    icon: Crown,
+  },
+  kasir: {
+    label: "Kasir",
+    desc: "Fokus untuk transaksi POS, produk, dan layanan operasional harian koperasi.",
+    icon: ShoppingCart,
+  },
+  anggota: {
+    label: "Anggota",
+    desc: "Akses informasi simpanan, pinjaman, UMKM, dan layanan anggota.",
+    icon: HandCoins,
+  },
+};
 
 function AdminPengguna() {
   const { user: me } = useAuth();
@@ -113,6 +130,39 @@ function AdminPengguna() {
       </div>
 
       <Card className="mb-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h3 className="font-display text-lg font-bold">Panduan Role Pengguna</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Gunakan role sesuai tugas warga atau pengurus agar menu yang tampil tidak membingungkan.
+            </p>
+          </div>
+          <Badge tone="primary">Mudah untuk admin Cimuning</Badge>
+        </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
+          {ROLES.map((role) => {
+            const info = ROLE_INFO[role];
+            const Icon = info.icon;
+            const count = users.filter((u) => u.role === role).length;
+            return (
+              <div key={role} className="rounded-lg border border-border bg-background p-4">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <div className="font-semibold">{info.label}</div>
+                    <div className="text-xs text-muted-foreground">{count} akun</div>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{info.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+
+      <Card className="mb-4">
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
@@ -146,6 +196,9 @@ function AdminPengguna() {
         </div>
         <p className="sr-only" aria-live="polite">
           {filtered.length} pengguna ditampilkan.
+        </p>
+        <p className="mt-3 text-xs text-muted-foreground" aria-live="polite">
+          Menampilkan {filtered.length} dari {users.length} pengguna. Ubah filter untuk mencari akun warga atau pengurus.
         </p>
       </Card>
 
@@ -389,6 +442,9 @@ function AddUserModal({ onClose, onSaved }: { onClose: () => void; onSaved: () =
           <Select value={role} onChange={(e) => setRole(e.target.value as Role)}>
             {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
           </Select>
+          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+            {ROLE_INFO[role].desc}
+          </span>
         </Field>
         {err && <p className="text-sm text-destructive">{err}</p>}
         <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
