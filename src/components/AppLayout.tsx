@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import logo from "@/assets/logo-cimuning.png";
+import { PortalLink } from "@/components/PortalLink";
 import {
   LayoutDashboard,
   ShoppingCart,
