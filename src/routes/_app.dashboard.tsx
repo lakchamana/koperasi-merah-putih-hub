@@ -65,6 +65,13 @@ function Dashboard() {
       <PageHeader
         title={`Selamat datang, ${user?.name}`}
         desc="Ringkasan aktivitas Koperasi Merah Putih hari ini."
+        actions={
+          <Link to="/">
+            <Btn variant="primary" className="shadow-elevated hover-scale">
+              <Globe2 size={16} /> Buka Portal Cimuning
+            </Btn>
+          </Link>
+        }
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
