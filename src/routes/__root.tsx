@@ -11,6 +11,8 @@ import {
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/lib/auth";
+import { useEffect, useRef, useState } from "react";
+import logoCimuning from "@/assets/logo-cimuning.png";
 
 function NotFoundComponent() {
   return (
