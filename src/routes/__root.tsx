@@ -11,6 +11,8 @@ import {
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/lib/auth";
+import { useEffect, useRef, useState } from "react";
+import logoCimuning from "@/assets/logo-cimuning.png";
 
 function NotFoundComponent() {
   return (
@@ -108,9 +110,33 @@ function RootComponent() {
 
 function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [loading, setLoading] = useState(false);
+  const first = useRef(true);
+
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    setLoading(true);
+    const t = setTimeout(() => setLoading(false), 650);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
   return (
-    <div key={pathname} className="page-enter">
-      {children}
-    </div>
+    <>
+      {loading && (
+        <div className="route-loader" aria-hidden="true">
+          <div className="route-loader-inner">
+            <span className="route-loader-glow" />
+            <img src={logoCimuning} alt="" className="route-loader-logo" />
+          </div>
+        </div>
+      )}
+      <div key={pathname} className="page-enter">
+        {children}
+      </div>
+    </>
   );
 }
+

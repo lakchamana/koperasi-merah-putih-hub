@@ -208,4 +208,57 @@
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  .route-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: color-mix(in oklab, var(--background) 80%, transparent);
+    backdrop-filter: blur(10px);
+    animation: routeLoaderFade 0.65s ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes routeLoaderFade {
+    0% { opacity: 0; }
+    25% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+  .route-loader-inner {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: grid;
+    place-items: center;
+  }
+  .route-loader-glow {
+    position: absolute;
+    inset: -20%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--primary) 55%, transparent) 0%,
+      transparent 70%
+    );
+    filter: blur(12px);
+    animation: glowPulse 1.2s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(0.85); opacity: 0.55; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  .route-loader-logo {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px color-mix(in oklab, var(--primary) 70%, transparent));
+    animation: logoSpin 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @keyframes logoSpin {
+    0% { transform: scale(0.92) rotate(-6deg); }
+    50% { transform: scale(1.05) rotate(6deg); }
+    100% { transform: scale(0.92) rotate(-6deg); }
+  }
 }

@@ -1,0 +1,361 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { loadDB, updateDB, type Role, type User } from "@/lib/storage";
+import { useAuth } from "@/lib/auth";
+import { Btn, Card, Field, Input, Select, Badge, PageHeader, Empty } from "@/components/ui-kit";
+import { ShieldCheck, ShieldOff, Trash2, KeyRound, UserPlus, Users, Search, X, Crown } from "lucide-react";
+
+export const Route = createFileRoute("/_app/admin/pengguna")({
+  component: AdminPengguna,
+});
+
+const ROLES: Role[] = ["admin", "kasir", "anggota"];
+
+function AdminPengguna() {
+  const { user: me } = useAuth();
+  const navigate = useNavigate();
+  const [users, setUsers] = useState<User[]>([]);
+  const [q, setQ] = useState("");
+  const [roleFilter, setRoleFilter] = useState<"semua" | Role>("semua");
+  const [statusFilter, setStatusFilter] = useState<"semua" | "aktif" | "nonaktif">("semua");
+  const [showAdd, setShowAdd] = useState(false);
+  const [resetting, setResetting] = useState<User | null>(null);
+
+  useEffect(() => {
+    if (me && me.role !== "admin") navigate({ to: "/dashboard" });
+  }, [me, navigate]);
+
+  const refresh = () => setUsers(loadDB().users);
+  useEffect(refresh, []);
+
+  const filtered = useMemo(() => {
+    return users
+      .filter((u) => (roleFilter === "semua" ? true : u.role === roleFilter))
+      .filter((u) =>
+        statusFilter === "semua"
+          ? true
+          : statusFilter === "aktif"
+            ? u.aktif !== false
+            : u.aktif === false,
+      )
+      .filter((u) => (u.username + " " + u.name).toLowerCase().includes(q.toLowerCase()));
+  }, [users, q, roleFilter, statusFilter]);
+
+  const stats = useMemo(() => {
+    const total = users.length;
+    const aktif = users.filter((u) => u.aktif !== false).length;
+    const admin = users.filter((u) => u.role === "admin").length;
+    return { total, aktif, nonaktif: total - aktif, admin };
+  }, [users]);
+
+  const setRole = (username: string, role: Role) => {
+    if (username === me?.username && role !== "admin") {
+      alert("Tidak dapat mengubah role akun Anda sendiri.");
+      return;
+    }
+    updateDB((db) => {
+      const u = db.users.find((x) => x.username === username);
+      if (u) u.role = role;
+    });
+    refresh();
+  };
+
+  const toggleAktif = (username: string) => {
+    if (username === me?.username) {
+      alert("Tidak dapat menonaktifkan akun Anda sendiri.");
+      return;
+    }
+    updateDB((db) => {
+      const u = db.users.find((x) => x.username === username);
+      if (u) u.aktif = u.aktif === false ? true : false;
+    });
+    refresh();
+  };
+
+  const hapus = (username: string) => {
+    if (username === me?.username) return alert("Tidak dapat menghapus akun Anda sendiri.");
+    if (!confirm(`Hapus akun "${username}"? Tindakan ini permanen.`)) return;
+    updateDB((db) => {
+      db.users = db.users.filter((x) => x.username !== username);
+    });
+    refresh();
+  };
+
+  const resetPwd = (newPwd: string) => {
+    if (!resetting) return;
+    if (newPwd.length < 6) return alert("Minimal 6 karakter.");
+    updateDB((db) => {
+      const u = db.users.find((x) => x.username === resetting.username);
+      if (u) u.password = newPwd;
+    });
+    setResetting(null);
+    refresh();
+    alert("Password berhasil direset.");
+  };
+
+  return (
+    <div>
+      <PageHeader
+        title="Manajemen Pengguna"
+        desc="Kelola akun, peran, dan status seluruh pengguna sistem."
+        actions={
+          <Btn onClick={() => setShowAdd(true)}>
+            <UserPlus size={16} /> Tambah Pengguna
+          </Btn>
+        }
+      />
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <StatBox icon={<Users size={18} />} label="Total Akun" value={stats.total} tone="primary" />
+        <StatBox icon={<ShieldCheck size={18} />} label="Aktif" value={stats.aktif} tone="success" />
+        <StatBox icon={<ShieldOff size={18} />} label="Nonaktif" value={stats.nonaktif} tone="warning" />
+        <StatBox icon={<Crown size={18} />} label="Administrator" value={stats.admin} tone="primary" />
+      </div>
+
+      <Card className="mb-4">
+        <div className="grid sm:grid-cols-3 gap-3">
+          <div className="relative">
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder="Cari nama / username…"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <Select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value as any)}>
+            <option value="semua">Semua Role</option>
+            {ROLES.map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </Select>
+          <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as any)}>
+            <option value="semua">Semua Status</option>
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </Select>
+        </div>
+      </Card>
+
+      <Card className="!p-0 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm stripe-table">
+            <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                <th className="text-left p-3">Pengguna</th>
+                <th className="text-left p-3">Username</th>
+                <th className="text-left p-3">Role</th>
+                <th className="text-left p-3">Status</th>
+                <th className="text-right p-3">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((u) => {
+                const isMe = u.username === me?.username;
+                const aktif = u.aktif !== false;
+                return (
+                  <tr key={u.username} className="border-t border-border">
+                    <td className="p-3">
+                      <div className="flex items-center gap-3">
+                        <div className="h-9 w-9 rounded-full gradient-primary text-primary-foreground grid place-items-center font-bold">
+                          {u.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="font-semibold truncate flex items-center gap-2">
+                            {u.name}
+                            {isMe && <Badge tone="primary">Anda</Badge>}
+                          </div>
+                          {u.anggotaId && (
+                            <div className="text-xs text-muted-foreground">{u.anggotaId}</div>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="p-3 font-mono text-xs">{u.username}</td>
+                    <td className="p-3">
+                      <Select
+                        value={u.role}
+                        onChange={(e) => setRole(u.username, e.target.value as Role)}
+                        disabled={isMe}
+                        className="!py-1 !text-xs max-w-[140px]"
+                      >
+                        {ROLES.map((r) => (
+                          <option key={r} value={r}>{r}</option>
+                        ))}
+                      </Select>
+                    </td>
+                    <td className="p-3">
+                      {aktif ? (
+                        <Badge tone="success">Aktif</Badge>
+                      ) : (
+                        <Badge tone="danger">Nonaktif</Badge>
+                      )}
+                    </td>
+                    <td className="p-3">
+                      <div className="flex items-center justify-end gap-2">
+                        <Btn
+                          variant="outline"
+                          className="!px-2 !py-1 !text-xs"
+                          onClick={() => setResetting(u)}
+                        >
+                          <KeyRound size={14} /> Reset
+                        </Btn>
+                        <Btn
+                          variant={aktif ? "outline" : "success"}
+                          className="!px-2 !py-1 !text-xs"
+                          onClick={() => toggleAktif(u.username)}
+                          disabled={isMe}
+                        >
+                          {aktif ? <ShieldOff size={14} /> : <ShieldCheck size={14} />}
+                          {aktif ? "Nonaktifkan" : "Aktifkan"}
+                        </Btn>
+                        <Btn
+                          variant="danger"
+                          className="!px-2 !py-1 !text-xs"
+                          onClick={() => hapus(u.username)}
+                          disabled={isMe}
+                        >
+                          <Trash2 size={14} />
+                        </Btn>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {filtered.length === 0 && <Empty msg="Tidak ada pengguna ditemukan." />}
+        </div>
+      </Card>
+
+      {showAdd && <AddUserModal onClose={() => setShowAdd(false)} onSaved={refresh} />}
+      {resetting && (
+        <ResetModal user={resetting} onClose={() => setResetting(null)} onSubmit={resetPwd} />
+      )}
+    </div>
+  );
+}
+
+function StatBox({
+  icon,
+  label,
+  value,
+  tone,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: number;
+  tone: "primary" | "success" | "warning";
+}) {
+  const t = {
+    primary: "bg-primary/10 text-primary",
+    success: "bg-success/10 text-success",
+    warning: "bg-warning/15 text-warning-foreground",
+  }[tone];
+  return (
+    <Card className="flex items-center gap-3">
+      <div className={`h-10 w-10 rounded-lg grid place-items-center ${t}`}>{icon}</div>
+      <div>
+        <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
+        <div className="text-xl font-bold font-display">{value}</div>
+      </div>
+    </Card>
+  );
+}
+
+function AddUserModal({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
+  const [name, setName] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<Role>("anggota");
+  const [err, setErr] = useState("");
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const u = username.trim().toLowerCase();
+    if (u.length < 4) return setErr("Username minimal 4 karakter");
+    if (password.length < 6) return setErr("Password minimal 6 karakter");
+    if (!name.trim()) return setErr("Nama wajib diisi");
+    const db = loadDB();
+    if (db.users.find((x) => x.username === u)) return setErr("Username sudah terdaftar");
+    updateDB((d) => {
+      d.users.push({
+        username: u,
+        password,
+        name: name.trim(),
+        role,
+        aktif: true,
+        createdAt: new Date().toISOString(),
+      });
+    });
+    onSaved();
+    onClose();
+  };
+
+  return (
+    <Modal title="Tambah Pengguna Baru" onClose={onClose}>
+      <form onSubmit={submit} className="space-y-3">
+        <Field label="Nama Lengkap"><Input value={name} onChange={(e) => setName(e.target.value)} /></Field>
+        <Field label="Username"><Input value={username} onChange={(e) => setUsername(e.target.value)} /></Field>
+        <Field label="Password"><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+        <Field label="Role">
+          <Select value={role} onChange={(e) => setRole(e.target.value as Role)}>
+            {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+          </Select>
+        </Field>
+        {err && <p className="text-sm text-destructive">{err}</p>}
+        <div className="flex justify-end gap-2 pt-2">
+          <Btn type="button" variant="outline" onClick={onClose}>Batal</Btn>
+          <Btn type="submit"><UserPlus size={16} /> Simpan</Btn>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function ResetModal({
+  user,
+  onClose,
+  onSubmit,
+}: {
+  user: User;
+  onClose: () => void;
+  onSubmit: (pwd: string) => void;
+}) {
+  const [pwd, setPwd] = useState("");
+  return (
+    <Modal title={`Reset Password — ${user.name}`} onClose={onClose}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSubmit(pwd);
+        }}
+        className="space-y-3"
+      >
+        <Field label="Password Baru">
+          <Input type="text" value={pwd} onChange={(e) => setPwd(e.target.value)} placeholder="Minimal 6 karakter" />
+        </Field>
+        <div className="flex justify-end gap-2 pt-2">
+          <Btn type="button" variant="outline" onClick={onClose}>Batal</Btn>
+          <Btn type="submit"><KeyRound size={16} /> Reset</Btn>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function Modal({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-sm p-4 fade-in">
+      <div className="bg-card text-card-foreground rounded-2xl border border-border shadow-elevated w-full max-w-md p-5">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-bold font-display">{title}</h3>
+          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-muted" aria-label="Tutup">
+            <X size={18} />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}

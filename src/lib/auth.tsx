@@ -41,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       (x) => x.username === username && x.password === password && x.role === role,
     );
     if (!u) return "Username, password, atau role salah";
+    if (u.aktif === false) return "Akun Anda dinonaktifkan. Hubungi administrator.";
     const sess: SessionUser = { username: u.username, name: u.name, role: u.role, anggotaId: u.anggotaId };
     localStorage.setItem(SKEY, JSON.stringify(sess));
     setUser(sess);
@@ -54,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!name.trim()) return "Nama lengkap wajib diisi";
     const db = loadDB();
     if (db.users.find((x) => x.username === u)) return "Username sudah terdaftar";
-    db.users.push({ username: u, password, name: name.trim(), role });
+    db.users.push({ username: u, password, name: name.trim(), role, aktif: true, createdAt: new Date().toISOString() });
     saveDB(db);
     return null;
   };
