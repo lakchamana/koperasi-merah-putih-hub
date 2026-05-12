@@ -26,6 +26,7 @@ import { Route as AppPosIndexRouteImport } from './routes/_app.pos.index'
 import { Route as AppUmkmDaftarRouteImport } from './routes/_app.umkm.daftar'
 import { Route as AppPosProdukRouteImport } from './routes/_app.pos.produk'
 import { Route as AppPosLaporanRouteImport } from './routes/_app.pos.laporan'
+import { Route as AppAdminPenggunaRouteImport } from './routes/_app.admin.pengguna'
 import { Route as AppAdminKegiatanRouteImport } from './routes/_app.admin.kegiatan'
 import { Route as AppAdminBeritaRouteImport } from './routes/_app.admin.berita'
 
@@ -113,6 +114,11 @@ const AppPosLaporanRoute = AppPosLaporanRouteImport.update({
   path: '/laporan',
   getParentRoute: () => AppPosRoute,
 } as any)
+const AppAdminPenggunaRoute = AppAdminPenggunaRouteImport.update({
+  id: '/admin/pengguna',
+  path: '/admin/pengguna',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminKegiatanRoute = AppAdminKegiatanRouteImport.update({
   id: '/admin/kegiatan',
   path: '/admin/kegiatan',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/umkm': typeof AppUmkmRouteWithChildren
   '/admin/berita': typeof AppAdminBeritaRoute
   '/admin/kegiatan': typeof AppAdminKegiatanRoute
+  '/admin/pengguna': typeof AppAdminPenggunaRoute
   '/pos/laporan': typeof AppPosLaporanRoute
   '/pos/produk': typeof AppPosProdukRoute
   '/umkm/daftar': typeof AppUmkmDaftarRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/simpanan': typeof AppSimpananRoute
   '/admin/berita': typeof AppAdminBeritaRoute
   '/admin/kegiatan': typeof AppAdminKegiatanRoute
+  '/admin/pengguna': typeof AppAdminPenggunaRoute
   '/pos/laporan': typeof AppPosLaporanRoute
   '/pos/produk': typeof AppPosProdukRoute
   '/umkm/daftar': typeof AppUmkmDaftarRoute
@@ -178,6 +186,7 @@ export interface FileRoutesById {
   '/_app/umkm': typeof AppUmkmRouteWithChildren
   '/_app/admin/berita': typeof AppAdminBeritaRoute
   '/_app/admin/kegiatan': typeof AppAdminKegiatanRoute
+  '/_app/admin/pengguna': typeof AppAdminPenggunaRoute
   '/_app/pos/laporan': typeof AppPosLaporanRoute
   '/_app/pos/produk': typeof AppPosProdukRoute
   '/_app/umkm/daftar': typeof AppUmkmDaftarRoute
@@ -200,6 +209,7 @@ export interface FileRouteTypes {
     | '/umkm'
     | '/admin/berita'
     | '/admin/kegiatan'
+    | '/admin/pengguna'
     | '/pos/laporan'
     | '/pos/produk'
     | '/umkm/daftar'
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/simpanan'
     | '/admin/berita'
     | '/admin/kegiatan'
+    | '/admin/pengguna'
     | '/pos/laporan'
     | '/pos/produk'
     | '/umkm/daftar'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/_app/umkm'
     | '/_app/admin/berita'
     | '/_app/admin/kegiatan'
+    | '/_app/admin/pengguna'
     | '/_app/pos/laporan'
     | '/_app/pos/produk'
     | '/_app/umkm/daftar'
@@ -373,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPosLaporanRouteImport
       parentRoute: typeof AppPosRoute
     }
+    '/_app/admin/pengguna': {
+      id: '/_app/admin/pengguna'
+      path: '/admin/pengguna'
+      fullPath: '/admin/pengguna'
+      preLoaderRoute: typeof AppAdminPenggunaRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/admin/kegiatan': {
       id: '/_app/admin/kegiatan'
       path: '/admin/kegiatan'
@@ -430,6 +449,7 @@ interface AppRouteChildren {
   AppUmkmRoute: typeof AppUmkmRouteWithChildren
   AppAdminBeritaRoute: typeof AppAdminBeritaRoute
   AppAdminKegiatanRoute: typeof AppAdminKegiatanRoute
+  AppAdminPenggunaRoute: typeof AppAdminPenggunaRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -444,6 +464,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppUmkmRoute: AppUmkmRouteWithChildren,
   AppAdminBeritaRoute: AppAdminBeritaRoute,
   AppAdminKegiatanRoute: AppAdminKegiatanRoute,
+  AppAdminPenggunaRoute: AppAdminPenggunaRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
@@ -456,3 +477,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
