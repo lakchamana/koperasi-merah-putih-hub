@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
 import logo from "@/assets/logo-cimuning.png";
+import { PortalLink } from "@/components/PortalLink";
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -22,7 +23,7 @@ import {
   Newspaper,
   CalendarDays,
   ShieldCheck,
-  Globe2,
+  
 } from "lucide-react";
 
 const nav = [
@@ -86,14 +87,16 @@ export function AppLayout() {
               Bersama Membangun Kesejahteraan Anggota
             </p>
           </div>
-          <Link
-            to="/"
-            className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-soft hover:shadow-elevated hover-scale"
-            title="Buka Portal Cimuning"
+          <PortalLink className="hidden md:inline-flex" />
+          <div className="md:hidden">
+            <PortalLink variant="icon" />
+          </div>
+          <button
+            onClick={toggleDark}
+            className="p-2 rounded-md hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={dark ? "Mode terang" : "Mode gelap"}
+            aria-pressed={dark}
           >
-            <Globe2 size={16} /> Portal Cimuning
-          </Link>
-          <button onClick={toggleDark} className="p-2 rounded-md hover:bg-muted" aria-label="Mode">
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button className="p-2 rounded-md hover:bg-muted relative" aria-label="Notifikasi">
