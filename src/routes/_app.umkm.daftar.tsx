@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, PageHeader, Btn, Input, Field, Select } from "@/components/ui-kit";
 import { updateDB, uid } from "@/lib/storage";
+import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/_app/umkm/daftar")({
   component: UMKMDaftar,
@@ -9,18 +10,23 @@ export const Route = createFileRoute("/_app/umkm/daftar")({
 
 function UMKMDaftar() {
   const nav = useNavigate();
+  const { user } = useAuth();
   const [form,setForm]=useState({ nama:"", pemilik:"", kategori:"Kuliner", deskripsi:"", kontak:"", lokasi:"" });
+
+  useEffect(() => {
+    if (user && user.role !== "admin") nav({ to: "/umkm" });
+  }, [nav, user]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    updateDB((d)=>{ d.umkm.push({ id: uid("U-"), ...form, status:"Pending", rating:0, produk:[] }); });
-    alert("Pendaftaran terkirim, menunggu verifikasi admin.");
+    updateDB((d)=>{ d.umkm.push({ id: uid("U-"), ...form, status:"Aktif", rating:0, produk:[] }); });
+    alert("UMKM berhasil ditambahkan ke daftar Cimuning.");
     nav({ to: "/umkm" });
   };
 
   return (
     <div className="max-w-2xl">
-      <PageHeader title="Pendaftaran UMKM" desc="Daftarkan usaha Anda untuk masuk direktori UMKM koperasi." />
+      <PageHeader title="Tambah UMKM Cimuning" desc="Masukkan usaha warga agar tampil di daftar UMKM Cimuning." />
       <Card>
         <form onSubmit={submit} className="grid sm:grid-cols-2 gap-3">
           <Field label="Nama Usaha"><Input required value={form.nama} onChange={e=>setForm({...form,nama:e.target.value})}/></Field>
@@ -38,7 +44,7 @@ function UMKMDaftar() {
                 className="w-full px-3 py-2 rounded-lg border border-input bg-background text-sm"/>
             </Field>
           </div>
-          <div className="sm:col-span-2 flex justify-end gap-2"><Btn variant="outline" type="button" onClick={()=>nav({to:"/umkm"})}>Batal</Btn><Btn type="submit">Daftar</Btn></div>
+          <div className="sm:col-span-2 flex justify-end gap-2"><Btn variant="outline" type="button" onClick={()=>nav({to:"/umkm"})}>Batal</Btn><Btn type="submit">Simpan UMKM</Btn></div>
         </form>
       </Card>
     </div>

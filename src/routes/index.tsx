@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { loadDB, type Berita, type Program, type Kegiatan } from "@/lib/storage";
+import { fmtRp, loadDB, type Berita, type Program, type Kegiatan, type UMKM } from "@/lib/storage";
 import logo from "@/assets/logo-cimuning.png";
 import {
   Bell,
@@ -14,6 +14,7 @@ import {
   Hammer,
   HeartPulse,
   LogIn,
+  MessageCircle,
   MapPin,
   Megaphone,
   Newspaper,
@@ -167,6 +168,7 @@ function NewsDashboard() {
   const [berita, setBerita] = useState<Berita[]>([]);
   const [program, setProgram] = useState<Program[]>([]);
   const [kegiatan, setKegiatan] = useState<Kegiatan[]>([]);
+  const [umkm, setUmkm] = useState<UMKM[]>([]);
   const [tab, setTab] = useState<"semua" | "berita" | "program" | "kegiatan">("semua");
   const [kategori, setKategori] = useState<string>("Semua");
   const [q, setQ] = useState("");
@@ -177,6 +179,7 @@ function NewsDashboard() {
     setBerita(db.berita);
     setProgram(db.program);
     setKegiatan(db.kegiatan);
+    setUmkm(db.umkm);
     const t = setInterval(() => setJam(fmtJamSekarang()), 30_000);
     return () => clearInterval(t);
   }, []);
@@ -222,6 +225,13 @@ function NewsDashboard() {
     [kegiatan, q]
   );
   const upcoming = kegiatanFiltered.filter((k) => k.tanggal >= today);
+  const activeUmkm = useMemo(
+    () =>
+      umkm
+        .filter((u) => u.status === "Aktif")
+        .filter((u) => (u.nama + u.pemilik + u.kategori + u.lokasi + u.deskripsi).toLowerCase().includes(q.toLowerCase())),
+    [umkm, q]
+  );
 
   const banner =
     kegiatan.find((k) => k.highlight && k.tanggal >= today) ||
@@ -230,6 +240,12 @@ function NewsDashboard() {
       .sort((a, b) => a.tanggal.localeCompare(b.tanggal))[0] ||
     null;
   const countdown = useCountdown(banner?.tanggal ?? null);
+  const showUmkmSection = () => {
+    setTab("semua");
+    window.requestAnimationFrame(() => {
+      document.getElementById("umkm-cimuning")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -299,12 +315,13 @@ function NewsDashboard() {
                 {n.label}
               </button>
             ))}
-            <Link
-              to="/umkm"
-              className="ml-1 hidden md:inline-flex px-3 py-1.5 rounded-md hover:bg-muted text-foreground/80"
+            <button
+              type="button"
+              onClick={showUmkmSection}
+              className="ml-1 hidden rounded-md px-3 py-1.5 text-foreground/80 hover:bg-muted md:inline-flex"
             >
               UMKM
-            </Link>
+            </button>
             <Link
               to="/login"
               className="ml-1 inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90"
@@ -495,7 +512,7 @@ function NewsDashboard() {
             { l: "Total Berita", v: berita.length, icon: Newspaper },
             { l: "Program Aktif", v: program.filter((p) => p.status === "Berjalan").length, icon: Target },
             { l: "Agenda Akan Datang", v: upcoming.length, icon: CalendarDays },
-            { l: "UMKM Mitra", v: 12, icon: Store },
+            { l: "UMKM Mitra", v: activeUmkm.length, icon: Store },
           ].map((s) => (
             <div key={s.l} className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary grid place-items-center">
@@ -542,15 +559,16 @@ function NewsDashboard() {
             <div className="mt-3 font-semibold">Agenda warga</div>
             <div className="mt-1 text-xs text-muted-foreground">Jadwal kegiatan yang akan datang.</div>
           </button>
-          <Link
-            to="/umkm"
-            className="rounded-lg border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-            aria-label="Buka direktori UMKM Cimuning"
+          <button
+            type="button"
+            onClick={showUmkmSection}
+            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            aria-label="Lihat daftar UMKM Cimuning"
           >
             <Store size={20} className="text-primary" aria-hidden="true" />
             <div className="mt-3 font-semibold">UMKM Cimuning</div>
             <div className="mt-1 text-xs text-muted-foreground">Temukan usaha warga sekitar.</div>
-          </Link>
+          </button>
           <Link
             to="/login"
             className="rounded-lg border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
@@ -771,6 +789,71 @@ function NewsDashboard() {
           </section>
         )}
 
+        {tab === "semua" && (
+          <section id="umkm-cimuning">
+            <SectionHeader
+              icon={Store}
+              eyebrow="UMKM Cimuning"
+              title="Daftar Usaha Warga Cimuning"
+              desc="Direktori usaha warga yang bisa dihubungi langsung oleh masyarakat."
+            />
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {activeUmkm.length === 0 && <Empty label="Belum ada UMKM yang cocok dengan pencarian." />}
+              {activeUmkm.map((u, index) => (
+                <article
+                  key={u.id}
+                  style={{ animationDelay: `${index * 50}ms` }}
+                  className="reveal-up rounded-xl border border-border bg-card p-5 transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-primary/10 text-xl font-bold text-primary">
+                      {u.nama.charAt(0)}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-display text-lg font-bold leading-tight">{u.nama}</h3>
+                        {u.badge && (
+                          <span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                            {u.badge}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {u.kategori} - {u.pemilik} - {u.lokasi}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{u.deskripsi}</p>
+                  {u.produk.length > 0 && (
+                    <div className="mt-4 rounded-lg bg-muted/60 p-3">
+                      <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                        Produk utama
+                      </div>
+                      <div className="space-y-1 text-sm">
+                        {u.produk.slice(0, 2).map((p) => (
+                          <div key={p.nama} className="flex justify-between gap-3">
+                            <span>{p.nama}</span>
+                            <span className="font-semibold">{fmtRp(p.harga)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <a
+                    href={`https://wa.me/${u.kontak.replace(/^0/, "62")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-success px-4 py-2 text-sm font-semibold text-success-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                    aria-label={`Hubungi ${u.nama} melalui WhatsApp`}
+                  >
+                    <MessageCircle size={16} aria-hidden="true" /> Hubungi UMKM
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* CTA */}
         <section className="rounded-2xl overflow-hidden relative bg-black text-white">
           <div className="absolute inset-0 opacity-50 bg-gradient-to-br from-primary/40 via-transparent to-primary/10" />
@@ -783,22 +866,23 @@ function NewsDashboard() {
                 Jadi bagian dari Koperasi Merah Putih Cimuning
               </h2>
               <p className="mt-2 text-white/70 text-sm max-w-lg">
-                Daftarkan UMKM Anda atau ajukan keanggotaan koperasi untuk akses
-                simpan-pinjam, pelatihan, dan promosi gratis.
+                Lihat daftar UMKM Cimuning atau masuk sebagai anggota untuk akses
+                simpan-pinjam, pelatihan, dan layanan koperasi.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">
-              <Link
-                to="/umkm/daftar"
-                className="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 inline-flex items-center gap-2"
+              <button
+                type="button"
+                onClick={showUmkmSection}
+                className="inline-flex rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 items-center gap-2"
               >
-                <Store size={16} /> Daftar UMKM
-              </Link>
+                <Store size={16} aria-hidden="true" /> Lihat UMKM
+              </button>
               <Link
                 to="/login"
                 className="rounded-md border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center gap-2"
               >
-                <LogIn size={16} /> Login Anggota
+                <LogIn size={16} aria-hidden="true" /> Login Anggota
               </Link>
             </div>
           </div>
@@ -827,7 +911,7 @@ function NewsDashboard() {
               <li><button onClick={() => setTab("berita")} className="hover:text-primary inline-flex items-center gap-1"><ChevronRight size={12} /> Berita</button></li>
               <li><button onClick={() => setTab("program")} className="hover:text-primary inline-flex items-center gap-1"><ChevronRight size={12} /> Program</button></li>
               <li><button onClick={() => setTab("kegiatan")} className="hover:text-primary inline-flex items-center gap-1"><ChevronRight size={12} /> Kegiatan</button></li>
-              <li><Link to="/umkm" className="hover:text-primary inline-flex items-center gap-1"><ChevronRight size={12} /> Direktori UMKM</Link></li>
+              <li><button type="button" onClick={showUmkmSection} className="hover:text-primary inline-flex items-center gap-1"><ChevronRight size={12} /> Direktori UMKM</button></li>
             </ul>
           </div>
           <div>

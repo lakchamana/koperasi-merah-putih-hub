@@ -123,8 +123,8 @@ function Alert({ tone, children }: { tone: "error" | "success"; children: React.
 }
 
 function LoginForm({ onLogin, onDone }: { onLogin: ReturnType<typeof useAuth>["login"]; onDone: () => void }) {
-  const [username, setUsername] = useState("admincimuning");
-  const [password, setPassword] = useState("cimuningjaya123");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [role, setRole] = useState<Role>("admin");
   const [err, setErr] = useState<string | null>(null);
 
@@ -156,10 +156,6 @@ function LoginForm({ onLogin, onDone }: { onLogin: ReturnType<typeof useAuth>["l
         <Btn type="submit" className="w-full justify-center">
           <LogIn size={16} /> Masuk
         </Btn>
-        <div className="mt-2 text-xs text-muted-foreground bg-muted rounded-lg p-3 leading-relaxed">
-          <div className="font-semibold mb-1 text-foreground">Akun demo</div>
-          admincimuning / cimuningjaya123 (Admin) · kasir / kasir · anggota / anggota
-        </div>
       </form>
     </FormCard>
   );

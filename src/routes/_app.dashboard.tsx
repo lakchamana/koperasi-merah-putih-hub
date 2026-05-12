@@ -62,7 +62,7 @@ const quickActions: Record<string, Array<{ to: string; title: string; desc: stri
     { to: "/admin/pengguna", title: "Kelola pengguna", desc: "Atur role admin, kasir, dan anggota.", icon: ShieldCheck },
     { to: "/admin/berita", title: "Update berita", desc: "Tampilkan kabar terbaru ke portal warga.", icon: Newspaper },
     { to: "/admin/kegiatan", title: "Agenda desa", desc: "Kelola kegiatan dan banner countdown.", icon: CalendarDays },
-    { to: "/laporan", title: "Lihat laporan", desc: "Pantau data koperasi untuk pengurus.", icon: FileBarChart },
+    { to: "/umkm", title: "Kelola UMKM", desc: "Tambah dan kelola daftar UMKM Cimuning.", icon: Store },
   ],
   kasir: [
     { to: "/pos", title: "Catat transaksi", desc: "Buka kasir dan simpan penjualan.", icon: ShoppingCart },
@@ -263,7 +263,17 @@ function Dashboard() {
       </div>
 
       <Card className="mt-6">
-        <h3 className="font-semibold mb-3">UMKM Terlaris</h3>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-semibold">UMKM Cimuning</h3>
+            <p className="text-xs text-muted-foreground">Ringkasan data UMKM yang dikelola di sistem.</p>
+          </div>
+          {user?.role === "admin" && (
+            <Link to="/umkm" className="text-xs font-medium text-primary hover:underline">
+              Kelola UMKM
+            </Link>
+          )}
+        </div>
         <div className="grid sm:grid-cols-3 gap-3">
           {db.umkm.slice(0, 3).map((u) => (
             <div key={u.id} className="p-3 rounded-lg border border-border">
