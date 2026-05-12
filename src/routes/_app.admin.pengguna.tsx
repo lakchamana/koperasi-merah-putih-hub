@@ -137,16 +137,17 @@ function AdminPengguna() {
         </div>
       </Card>
 
-      <Card className="!p-0 overflow-hidden">
+      {/* Desktop / tablet table */}
+      <Card className="!p-0 overflow-hidden hidden md:block">
         <div className="overflow-x-auto">
           <table className="w-full text-sm stripe-table">
             <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                <th className="text-left p-3">Pengguna</th>
-                <th className="text-left p-3">Username</th>
-                <th className="text-left p-3">Role</th>
-                <th className="text-left p-3">Status</th>
-                <th className="text-right p-3">Aksi</th>
+                <th scope="col" className="text-left p-3">Pengguna</th>
+                <th scope="col" className="text-left p-3">Username</th>
+                <th scope="col" className="text-left p-3">Role</th>
+                <th scope="col" className="text-left p-3">Status</th>
+                <th scope="col" className="text-right p-3">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -177,6 +178,7 @@ function AdminPengguna() {
                         value={u.role}
                         onChange={(e) => setRole(u.username, e.target.value as Role)}
                         disabled={isMe}
+                        aria-label={`Ubah role untuk ${u.name}`}
                         className="!py-1 !text-xs max-w-[140px]"
                       >
                         {ROLES.map((r) => (
@@ -185,11 +187,7 @@ function AdminPengguna() {
                       </Select>
                     </td>
                     <td className="p-3">
-                      {aktif ? (
-                        <Badge tone="success">Aktif</Badge>
-                      ) : (
-                        <Badge tone="danger">Nonaktif</Badge>
-                      )}
+                      {aktif ? <Badge tone="success">Aktif</Badge> : <Badge tone="danger">Nonaktif</Badge>}
                     </td>
                     <td className="p-3">
                       <div className="flex items-center justify-end gap-2">
@@ -197,16 +195,18 @@ function AdminPengguna() {
                           variant="outline"
                           className="!px-2 !py-1 !text-xs"
                           onClick={() => setResetting(u)}
+                          aria-label={`Reset password ${u.name}`}
                         >
-                          <KeyRound size={14} /> Reset
+                          <KeyRound size={14} aria-hidden="true" /> Reset
                         </Btn>
                         <Btn
                           variant={aktif ? "outline" : "success"}
                           className="!px-2 !py-1 !text-xs"
                           onClick={() => toggleAktif(u.username)}
                           disabled={isMe}
+                          aria-label={`${aktif ? "Nonaktifkan" : "Aktifkan"} akun ${u.name}`}
                         >
-                          {aktif ? <ShieldOff size={14} /> : <ShieldCheck size={14} />}
+                          {aktif ? <ShieldOff size={14} aria-hidden="true" /> : <ShieldCheck size={14} aria-hidden="true" />}
                           {aktif ? "Nonaktifkan" : "Aktifkan"}
                         </Btn>
                         <Btn
@@ -214,8 +214,9 @@ function AdminPengguna() {
                           className="!px-2 !py-1 !text-xs"
                           onClick={() => hapus(u.username)}
                           disabled={isMe}
+                          aria-label={`Hapus akun ${u.name}`}
                         >
-                          <Trash2 size={14} />
+                          <Trash2 size={14} aria-hidden="true" />
                         </Btn>
                       </div>
                     </td>
@@ -227,6 +228,80 @@ function AdminPengguna() {
           {filtered.length === 0 && <Empty msg="Tidak ada pengguna ditemukan." />}
         </div>
       </Card>
+
+      {/* Mobile card list */}
+      <div className="md:hidden space-y-3">
+        {filtered.map((u) => {
+          const isMe = u.username === me?.username;
+          const aktif = u.aktif !== false;
+          return (
+            <Card key={u.username} className="!p-4">
+              <div className="flex items-start gap-3">
+                <div className="h-11 w-11 shrink-0 rounded-full gradient-primary text-primary-foreground grid place-items-center font-bold">
+                  {u.name.charAt(0).toUpperCase()}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <div className="font-semibold truncate">{u.name}</div>
+                    {isMe && <Badge tone="primary">Anda</Badge>}
+                    {aktif ? <Badge tone="success">Aktif</Badge> : <Badge tone="danger">Nonaktif</Badge>}
+                  </div>
+                  <div className="text-xs font-mono text-muted-foreground mt-0.5 break-all">{u.username}</div>
+                </div>
+              </div>
+
+              <div className="mt-3">
+                <label className="text-xs text-muted-foreground" htmlFor={`role-${u.username}`}>Role</label>
+                <Select
+                  id={`role-${u.username}`}
+                  value={u.role}
+                  onChange={(e) => setRole(u.username, e.target.value as Role)}
+                  disabled={isMe}
+                  aria-label={`Ubah role untuk ${u.name}`}
+                  className="mt-1 w-full"
+                >
+                  {ROLES.map((r) => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </Select>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 mt-3">
+                <Btn
+                  variant="outline"
+                  className="!text-xs justify-center"
+                  onClick={() => setResetting(u)}
+                  aria-label={`Reset password ${u.name}`}
+                >
+                  <KeyRound size={14} aria-hidden="true" /> Reset
+                </Btn>
+                <Btn
+                  variant={aktif ? "outline" : "success"}
+                  className="!text-xs justify-center"
+                  onClick={() => toggleAktif(u.username)}
+                  disabled={isMe}
+                  aria-label={`${aktif ? "Nonaktifkan" : "Aktifkan"} akun ${u.name}`}
+                >
+                  {aktif ? <ShieldOff size={14} aria-hidden="true" /> : <ShieldCheck size={14} aria-hidden="true" />}
+                  {aktif ? "Nonaktif" : "Aktifkan"}
+                </Btn>
+                <Btn
+                  variant="danger"
+                  className="!text-xs justify-center"
+                  onClick={() => hapus(u.username)}
+                  disabled={isMe}
+                  aria-label={`Hapus akun ${u.name}`}
+                >
+                  <Trash2 size={14} aria-hidden="true" /> Hapus
+                </Btn>
+              </div>
+            </Card>
+          );
+        })}
+        {filtered.length === 0 && (
+          <Card><Empty msg="Tidak ada pengguna ditemukan." /></Card>
+        )}
+      </div>
 
       {showAdd && <AddUserModal onClose={() => setShowAdd(false)} onSaved={refresh} />}
       {resetting && (
