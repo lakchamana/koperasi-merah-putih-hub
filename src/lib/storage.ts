@@ -7,6 +7,8 @@ export interface User {
   role: Role;
   name: string;
   anggotaId?: string;
+  aktif?: boolean;
+  createdAt?: string;
 }
 
 export interface Anggota {
