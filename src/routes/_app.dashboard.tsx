@@ -13,7 +13,8 @@ import {
   Filler,
 } from "chart.js";
 import { Card, PageHeader, StatCard, Badge, Btn, Empty } from "@/components/ui-kit";
-import { Users, Wallet, HandCoins, ShoppingCart, Plus, UserPlus, FileBarChart, Globe2 } from "lucide-react";
+import { Users, Wallet, HandCoins, ShoppingCart, Plus, UserPlus, FileBarChart } from "lucide-react";
+import { PortalLink } from "@/components/PortalLink";
 import { fmtRp, loadDB } from "@/lib/storage";
 import { useAuth } from "@/lib/auth";
 import { Link } from "@tanstack/react-router";
