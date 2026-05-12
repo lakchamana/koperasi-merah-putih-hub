@@ -23,7 +23,7 @@ import {
   Newspaper,
   CalendarDays,
   ShieldCheck,
-  Globe2,
+  
 } from "lucide-react";
 
 const nav = [
