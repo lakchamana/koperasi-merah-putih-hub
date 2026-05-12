@@ -262,4 +262,131 @@
     50% { transform: scale(1.05) rotate(6deg); }
     100% { transform: scale(0.92) rotate(-6deg); }
   }
+
+  /* Portal opening overlay */
+  .portal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in oklab, var(--background) 92%, transparent) 0%,
+      color-mix(in oklab, var(--background) 98%, transparent) 70%
+    );
+    backdrop-filter: blur(14px);
+    animation: portalFadeIn 0.35s ease-out both;
+  }
+  @keyframes portalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .portal-overlay-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  .portal-orbit {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: grid;
+    place-items: center;
+  }
+  .portal-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid color-mix(in oklab, var(--primary) 60%, transparent);
+    border-top-color: transparent;
+    border-right-color: transparent;
+  }
+  .portal-ring-1 { animation: portalSpin 2.4s linear infinite; }
+  .portal-ring-2 {
+    inset: 12%;
+    border-color: color-mix(in oklab, var(--primary) 80%, transparent);
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    animation: portalSpin 1.8s linear infinite reverse;
+  }
+  .portal-ring-3 {
+    inset: 24%;
+    border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+    border-top-color: transparent;
+    animation: portalSpin 1.2s linear infinite;
+  }
+  @keyframes portalSpin {
+    to { transform: rotate(360deg); }
+  }
+  .portal-glow {
+    position: absolute;
+    inset: -10%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--primary) 65%, transparent) 0%,
+      transparent 65%
+    );
+    filter: blur(18px);
+    animation: portalPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes portalPulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  .portal-logo {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 22px color-mix(in oklab, var(--primary) 80%, transparent));
+    animation: portalLogo 2s ease-in-out infinite;
+  }
+  @keyframes portalLogo {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .portal-text { animation: portalTextIn 0.6s ease-out 0.15s both; }
+  @keyframes portalTextIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .portal-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: 0.02em;
+    color: var(--foreground);
+  }
+  .portal-sub {
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    margin-top: 0.25rem;
+  }
+  .portal-bar {
+    margin-top: 0.85rem;
+    width: 180px;
+    height: 4px;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--muted) 70%, transparent);
+    overflow: hidden;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .portal-bar > span {
+    display: block;
+    height: 100%;
+    width: 40%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    animation: portalBar 1.2s ease-in-out infinite;
+  }
+  @keyframes portalBar {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(320%); }
+  }
 }
