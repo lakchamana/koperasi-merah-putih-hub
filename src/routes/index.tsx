@@ -29,6 +29,7 @@ import {
   Target,
   TrendingUp,
   Trophy,
+  UserPlus,
   Users,
   UsersRound,
 } from "lucide-react";
@@ -272,7 +273,7 @@ function NewsDashboard() {
             </span>
             <Dot size={12} className="text-white/30 hidden md:inline" />
             <Link to="/login" className="hover:text-primary inline-flex items-center gap-1">
-              <LogIn size={12} /> Masuk Pengurus
+              <LogIn size={12} /> Login Anggota
             </Link>
           </div>
         </div>
@@ -326,7 +327,7 @@ function NewsDashboard() {
               to="/login"
               className="ml-1 inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              <LogIn size={14} /> Masuk
+              <LogIn size={14} /> Login Anggota
             </Link>
           </nav>
         </div>
@@ -527,57 +528,98 @@ function NewsDashboard() {
         </div>
       </div>
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto grid max-w-7xl gap-3 px-4 py-5 sm:grid-cols-2 lg:grid-cols-5">
-          <button
-            type="button"
-            onClick={() => setTab("berita")}
-            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-            aria-label="Lihat berita terbaru Desa Cimuning"
-          >
-            <Newspaper size={20} className="text-primary" aria-hidden="true" />
-            <div className="mt-3 font-semibold">Baca berita</div>
-            <div className="mt-1 text-xs text-muted-foreground">Kabar dan pengumuman terbaru.</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("program")}
-            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-            aria-label="Lihat program Desa Cimuning"
-          >
-            <Target size={20} className="text-primary" aria-hidden="true" />
-            <div className="mt-3 font-semibold">Program desa</div>
-            <div className="mt-1 text-xs text-muted-foreground">Info layanan dan pemberdayaan.</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("kegiatan")}
-            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-            aria-label="Lihat agenda kegiatan Desa Cimuning"
-          >
-            <CalendarDays size={20} className="text-primary" aria-hidden="true" />
-            <div className="mt-3 font-semibold">Agenda warga</div>
-            <div className="mt-1 text-xs text-muted-foreground">Jadwal kegiatan yang akan datang.</div>
-          </button>
-          <button
-            type="button"
-            onClick={showUmkmSection}
-            className="rounded-lg border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-            aria-label="Lihat daftar UMKM Cimuning"
-          >
-            <Store size={20} className="text-primary" aria-hidden="true" />
-            <div className="mt-3 font-semibold">UMKM Cimuning</div>
-            <div className="mt-1 text-xs text-muted-foreground">Temukan usaha warga sekitar.</div>
-          </button>
-          <Link
-            to="/login"
-            className="rounded-lg border border-border bg-card p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-            aria-label="Masuk sebagai pengurus atau anggota"
-          >
-            <LogIn size={20} className="text-primary" aria-hidden="true" />
-            <div className="mt-3 font-semibold">Masuk akun</div>
-            <div className="mt-1 text-xs text-muted-foreground">Untuk pengurus, kasir, dan anggota.</div>
-          </Link>
+      <section className="border-b border-border bg-card/60">
+        <div className="mx-auto max-w-7xl px-4 py-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+            <button
+              type="button"
+              onClick={() => setTab("berita")}
+              className="group rounded-lg border border-border bg-background p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              aria-label="Lihat berita terbaru Desa Cimuning"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Newspaper size={20} aria-hidden="true" />
+              </span>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-semibold">Baca berita</span>
+                <ChevronRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </div>
+              <div className="mt-1 text-xs leading-relaxed text-muted-foreground">Kabar dan pengumuman terbaru.</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("program")}
+              className="group rounded-lg border border-border bg-background p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              aria-label="Lihat program Desa Cimuning"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Target size={20} aria-hidden="true" />
+              </span>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-semibold">Program desa</span>
+                <ChevronRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </div>
+              <div className="mt-1 text-xs leading-relaxed text-muted-foreground">Info layanan dan pemberdayaan.</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("kegiatan")}
+              className="group rounded-lg border border-border bg-background p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              aria-label="Lihat agenda kegiatan Desa Cimuning"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <CalendarDays size={20} aria-hidden="true" />
+              </span>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-semibold">Agenda warga</span>
+                <ChevronRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </div>
+              <div className="mt-1 text-xs leading-relaxed text-muted-foreground">Jadwal kegiatan yang akan datang.</div>
+            </button>
+            <button
+              type="button"
+              onClick={showUmkmSection}
+              className="group rounded-lg border border-border bg-background p-4 text-left transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              aria-label="Lihat daftar UMKM Cimuning"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Store size={20} aria-hidden="true" />
+              </span>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-semibold">UMKM Cimuning</span>
+                <ChevronRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </div>
+              <div className="mt-1 text-xs leading-relaxed text-muted-foreground">Temukan usaha warga sekitar.</div>
+            </button>
+            <a
+              href="/login?tab=register"
+              className="group rounded-lg border border-border bg-background p-4 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              aria-label="Daftar akun anggota baru"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-success/10 text-success">
+                <UserPlus size={20} aria-hidden="true" />
+              </span>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-semibold">Daftar anggota</span>
+                <ChevronRight size={16} className="text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </div>
+              <div className="mt-1 text-xs leading-relaxed text-muted-foreground">Buat akun anggota koperasi.</div>
+            </a>
+            <Link
+              to="/login"
+              className="group rounded-lg border border-primary bg-primary p-4 text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              aria-label="Login sebagai anggota koperasi"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-white">
+                <LogIn size={20} aria-hidden="true" />
+              </span>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="font-semibold">Login anggota</span>
+                <ChevronRight size={16} className="text-white/70 transition group-hover:translate-x-0.5 group-hover:text-white" />
+              </div>
+              <div className="mt-1 text-xs leading-relaxed text-white/75">Masuk ke layanan anggota.</div>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -855,9 +897,8 @@ function NewsDashboard() {
         )}
 
         {/* CTA */}
-        <section className="rounded-2xl overflow-hidden relative bg-black text-white">
-          <div className="absolute inset-0 opacity-50 bg-gradient-to-br from-primary/40 via-transparent to-primary/10" />
-          <div className="relative p-8 sm:p-12 grid md:grid-cols-2 gap-6 items-center">
+        <section className="overflow-hidden rounded-2xl bg-black text-white">
+          <div className="grid gap-6 p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <div className="text-xs font-semibold uppercase tracking-widest text-primary inline-flex items-center gap-1.5">
                 <Sparkles size={12} /> Bergabung
@@ -870,17 +911,23 @@ function NewsDashboard() {
                 simpan-pinjam, pelatihan, dan layanan koperasi.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 md:justify-end">
+            <div className="grid gap-3 sm:grid-cols-3 md:min-w-[430px]">
               <button
                 type="button"
                 onClick={showUmkmSection}
-                className="inline-flex rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 items-center gap-2"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               >
                 <Store size={16} aria-hidden="true" /> Lihat UMKM
               </button>
+              <a
+                href="/login?tab=register"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              >
+                <UserPlus size={16} aria-hidden="true" /> Daftar
+              </a>
               <Link
                 to="/login"
-                className="rounded-md border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 inline-flex items-center gap-2"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               >
                 <LogIn size={16} aria-hidden="true" /> Login Anggota
               </Link>

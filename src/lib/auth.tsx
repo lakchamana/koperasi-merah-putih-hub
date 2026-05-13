@@ -11,7 +11,7 @@ interface SessionUser {
 interface AuthCtx {
   user: SessionUser | null;
   login: (u: string, p: string, role: Role) => string | null;
-  register: (data: { username: string; password: string; name: string; role: Role }) => string | null;
+  register: (data: { username: string; password: string; name: string }) => string | null;
   resetPassword: (username: string, newPassword: string) => string | null;
   logout: () => void;
 }
@@ -48,14 +48,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return null;
   };
 
-  const register = ({ username, password, name, role }: { username: string; password: string; name: string; role: Role }) => {
+  const register = ({ username, password, name }: { username: string; password: string; name: string }) => {
     const u = username.trim().toLowerCase();
     if (u.length < 4) return "Username minimal 4 karakter";
     if (password.length < 6) return "Password minimal 6 karakter";
     if (!name.trim()) return "Nama lengkap wajib diisi";
     const db = loadDB();
     if (db.users.find((x) => x.username === u)) return "Username sudah terdaftar";
-    db.users.push({ username: u, password, name: name.trim(), role, aktif: true, createdAt: new Date().toISOString() });
+    db.users.push({ username: u, password, name: name.trim(), role: "anggota", aktif: true, createdAt: new Date().toISOString() });
     saveDB(db);
     return null;
   };

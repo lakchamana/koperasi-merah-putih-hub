@@ -1,10 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
-import { Btn, Field, Input, Select } from "@/components/ui-kit";
+import { Btn, Field, Input } from "@/components/ui-kit";
 import logo from "@/assets/logo-cimuning.png";
-import type { Role } from "@/lib/storage";
-import { ArrowLeft, KeyRound, LogIn, ShieldCheck, UserPlus } from "lucide-react";
+import { ArrowLeft, CheckCircle2, KeyRound, LogIn, ShieldCheck, UserPlus } from "lucide-react";
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
@@ -15,7 +14,12 @@ type Tab = "login" | "register" | "forgot";
 function LoginPage() {
   const { login, register, resetPassword, user } = useAuth();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<Tab>("login");
+  const [tab, setTab] = useState<Tab>(() => {
+    if (typeof window === "undefined") return "login";
+    return new URLSearchParams(window.location.search).get("tab") === "register"
+      ? "register"
+      : "login";
+  });
 
   if (user) {
     navigate({ to: "/dashboard" });
@@ -25,8 +29,8 @@ function LoginPage() {
     <div className="min-h-screen grid lg:grid-cols-5 bg-background">
       {/* Brand panel */}
       <div className="hidden lg:flex lg:col-span-2 flex-col justify-between p-10 bg-black text-white relative overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary/30 blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-primary/20 blur-3xl" />
+        <div className="absolute inset-y-0 left-0 w-1 bg-primary" />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(220,0,0,0.22),transparent_36%,rgba(255,255,255,0.05))]" />
         <div className="relative">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white">
             <ArrowLeft size={14} /> Kembali ke Portal
@@ -40,16 +44,16 @@ function LoginPage() {
             <span className="text-primary">Merah Putih</span>
           </h1>
           <p className="mt-4 text-white/70 max-w-sm leading-relaxed">
-            Sistem terintegrasi POS, simpan-pinjam, UMKM, dan portal warga
-            Desa Cimuning.
+            Portal anggota untuk layanan simpan-pinjam, informasi UMKM, dan
+            kegiatan Koperasi Merah Putih Desa Cimuning.
           </p>
           <div className="mt-8 grid grid-cols-3 gap-3 max-w-sm">
             {[
               { label: "Aman", icon: ShieldCheck },
               { label: "Modern", icon: KeyRound },
-              { label: "Profesional", icon: LogIn },
+              { label: "Anggota", icon: LogIn },
             ].map((b) => (
-              <div key={b.label} className="rounded-lg bg-white/5 border border-white/10 p-3 text-center">
+              <div key={b.label} className="rounded-lg bg-white/[0.07] border border-white/10 p-3 text-center">
                 <b.icon size={18} className="mx-auto text-primary" />
                 <div className="text-[11px] mt-1 text-white/70">{b.label}</div>
               </div>
@@ -125,16 +129,15 @@ function Alert({ tone, children }: { tone: "error" | "success"; children: React.
 function LoginForm({ onLogin, onDone }: { onLogin: ReturnType<typeof useAuth>["login"]; onDone: () => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<Role>("admin");
   const [err, setErr] = useState<string | null>(null);
 
   return (
-    <FormCard title="Masuk ke Sistem" desc="Akses dashboard sesuai peran Anda.">
+    <FormCard title="Login Anggota" desc="Masuk khusus anggota Koperasi Merah Putih Cimuning.">
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          const error = onLogin(username.trim().toLowerCase(), password, role);
-          if (error) setErr(error);
+          const error = onLogin(username.trim().toLowerCase(), password, "anggota");
+          if (error) setErr("Username atau password anggota salah");
           else onDone();
         }}
         className="space-y-4"
@@ -145,16 +148,13 @@ function LoginForm({ onLogin, onDone }: { onLogin: ReturnType<typeof useAuth>["l
         <Field label="Password">
           <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
         </Field>
-        <Field label="Peran">
-          <Select value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            <option value="admin">Admin</option>
-            <option value="kasir">Kasir</option>
-            <option value="anggota">Anggota</option>
-          </Select>
-        </Field>
+        <div className="flex items-start gap-3 rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs text-muted-foreground">
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-primary" />
+          <span>Halaman ini hanya untuk akun anggota. Akun pengurus dikelola melalui admin koperasi.</span>
+        </div>
         {err && <Alert tone="error">{err}</Alert>}
         <Btn type="submit" className="w-full justify-center">
-          <LogIn size={16} /> Masuk
+          <LogIn size={16} /> Login Anggota
         </Btn>
       </form>
     </FormCard>
@@ -172,12 +172,11 @@ function RegisterForm({
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [role, setRole] = useState<Role>("anggota");
   const [err, setErr] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
 
   return (
-    <FormCard title="Daftar Akun Baru" desc="Buat akun untuk akses ke sistem koperasi.">
+    <FormCard title="Daftar Anggota Baru" desc="Buat akun anggota untuk mengakses layanan koperasi.">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -187,7 +186,7 @@ function RegisterForm({
             setErr("Konfirmasi password tidak cocok");
             return;
           }
-          const error = onRegister({ username, password, name, role });
+          const error = onRegister({ username, password, name });
           if (error) {
             setErr(error);
           } else {
@@ -210,7 +209,7 @@ function RegisterForm({
             placeholder="min. 4 karakter"
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Password">
             <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
           </Field>
@@ -218,20 +217,20 @@ function RegisterForm({
             <Input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={6} />
           </Field>
         </div>
-        <Field label="Daftar sebagai">
-          <Select value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            <option value="anggota">Anggota</option>
-            <option value="kasir">Kasir</option>
-          </Select>
-        </Field>
+        <div className="rounded-lg border border-success/20 bg-success/10 p-3">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-success">
+            <CheckCircle2 size={16} /> Otomatis sebagai Anggota
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Pendaftaran mandiri hanya membuat akun anggota. Role admin dan kasir
+            tetap dibuat oleh pengurus koperasi.
+          </p>
+        </div>
         {err && <Alert tone="error">{err}</Alert>}
         {ok && <Alert tone="success">{ok}</Alert>}
         <Btn type="submit" className="w-full justify-center">
-          <UserPlus size={16} /> Buat Akun
+          <UserPlus size={16} /> Daftar Anggota
         </Btn>
-        <p className="text-[11px] text-muted-foreground text-center">
-          Pendaftaran admin hanya melalui pengurus koperasi.
-        </p>
       </form>
     </FormCard>
   );
